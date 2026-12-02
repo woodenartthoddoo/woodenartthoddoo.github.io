@@ -2,7 +2,7 @@
 
 One-page website for Wooden Art, an island event company on Thoddoo, Alif Alif Atoll, Maldives: beach dinners, proposals, wedding celebration styling, birthday surprises, honeymoon décor, sandbank picnics and bonfire nights.
 
-Live site: https://mohamedrashidnk1995-droid.github.io/Wooden-art/
+Live site: https://woodenartthoddoo.github.io/
 
 ## Before launch
 
