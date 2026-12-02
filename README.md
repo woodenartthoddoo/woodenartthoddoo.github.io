@@ -1,16 +1,19 @@
-# Wooden Art — Island Events, Thoddoo
+# Wooden Heart Events — Thoddoo, Maldives
 
-One-page website for Wooden Art, an island event company on Thoddoo, Alif Alif Atoll, Maldives: beach dinners, proposals, wedding celebration styling, birthday surprises, honeymoon décor, sandbank picnics and bonfire nights.
+One-page website for Wooden Heart Events, an event styling team on Thoddoo, Alif Alif Atoll, Maldives: romantic dinners, proposals, local weddings, birthdays and anniversaries, honeymoon décor, picnics and private events.
 
-Live site: https://woodenartthoddoo.github.io/
+- Live site: https://woodenartthoddoo.github.io/
+- Instagram: https://www.instagram.com/woodenheart_events/
+- WhatsApp: +960 770 1470 (set as `WA_NUMBER` in the `<script>` at the bottom of `index.html`)
 
-## Before launch
+## Files
 
-- **WhatsApp number:** set `WA_NUMBER` near the top of the `<script>` in `index.html` (country code, no `+`, e.g. `9607771234`).
-- **Placeholders:** replace every `[BRACKETED]` item: prices, Instagram handle, Facebook page, deposit %, reply time, rain policy.
-- **Photos and videos:** the current images (Unsplash) and videos (Pexels) are free stock placeholders. Replace them with Wooden Art's own golden-hour photos and a 10–15 second sunset clip.
-- **Reviews:** add 3 real guest reviews with permission. Never publish invented reviews.
+- `index.html` — the whole site (HTML, CSS and JavaScript)
+- `images/logo-mark.svg` — heart logo mark (also used as the browser icon)
+- `images/logo.svg` — full logo with the wordmark
 
-## Editing
+## Still to do
 
-Everything is in `index.html` (HTML, CSS and JavaScript). Packages are listed in the `PACKAGES` array in the script; edit text, photos and inclusions there.
+- **Photos:** the service, about and gallery photos are free stock placeholders from Unsplash. Replace them with Wooden Heart's own photos: put the files in `images/` and change each `src="https://images.unsplash.com/..."` to `src="images/your-photo.jpg"`.
+- **Videos:** the background videos are free stock clips from Pexels and can stay, or be swapped for your own clips.
+- **Reviews:** add real guest reviews only, with their permission.
