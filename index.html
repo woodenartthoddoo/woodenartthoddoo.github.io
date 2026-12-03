@@ -285,10 +285,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .reel-nav button:hover{background:rgba(255,255,255,.1)}
 
 /* Gallery */
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:16px;aspect-ratio:16/15}
-.gal button:first-child{grid-column:span 2;grid-row:span 2}
-.gal button:last-child{grid-column:span 2}
-@media (max-width:760px){.gal button{aspect-ratio:4/5}.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;aspect-ratio:auto;gap:10px}.gal button:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}.gal button:last-child{aspect-ratio:4/3}}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gal button{aspect-ratio:4/5}
+@media (max-width:760px){.gal{grid-template-columns:1fr 1fr;gap:10px}}
 .gal button{display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;position:relative;border-radius:var(--r-s);overflow:hidden;background:var(--shell)}
 .gal img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1s var(--ease)}
 .gal button:hover img{transform:scale(1.05)}
@@ -872,49 +871,49 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Experiences: edit text and photos here */
 const EXPERIENCES = [
-  { id:'dinner', pk:'dinner', tag:'Most loved', name:'Romantic Beach Dinner', img:'still-sunset-dinner',
+  { id:'dinner', pk:'dinner', tag:'Most loved', name:'Romantic Beach Dinner', img:'palm-arch-dinner', pos:'50% 62%',
     sum:'A private candlelit table on the sand, framed by flowers and fairy lights and timed for the sunset.',
     duration:'2–3 hours', guests:'2 guests', time:'Sunset & evening',
     inc:['Private beach setup with draped canopy or arch','White linen, cushions and handcrafted wooden décor','Candles, lanterns and fairy lights','Fresh flower centrepiece and rose petals','Set dinner menu served at your table','Welcome mocktail and fresh juices','Dedicated host, set-up and clear-up'],
     add:['Custom wooden name sign','Petal heart on the sand','Celebration cake','Photographer','Drone photos','Lantern-lit pathway'],
     notes:['Menu options include grilled reef fish, chicken and vegetarian dishes.','Held on the beach nearest your stay, the bikini beach or a sandbank.','Arrive a little before sunset for the most magical light.'],
     wa:"Hi! I'd like to book a romantic beach dinner on Thoddoo." },
-  { id:'proposal', pk:'proposal', tag:'Say yes', name:'Marriage Proposal', img:'proposal-yes',
+  { id:'proposal', pk:'proposal', tag:'Say yes', name:'Marriage Proposal', img:'proposal-yes', pos:'50% 62%',
     sum:'You bring the ring. We create the scene, keep the secret and capture the moment of yes.',
     duration:'Setup for your moment', guests:'2 guests', time:'Sunset or night',
     inc:['Private planning on WhatsApp','"Marry Me" or custom wooden sign','Flower arch or draped canopy','Petal path and petal heart','Candles, lanterns and fairy lights','Mocktails to celebrate','Discreet team on standby'],
     add:['Hidden photographer','Heart of lights (drone view)','Romantic dinner after','Bouquet of flowers','Cake'],
     notes:['We agree a simple plan to bring your partner to the spot at the right time.','The wooden sign is yours to keep as a souvenir.'],
     wa:"Hi! I'm planning a proposal on Thoddoo and would love your help." },
-  { id:'wedding', pk:'wedding', tag:'Forever', name:'Beach Wedding & Vow Renewal', img:'vow-ceremony',
+  { id:'wedding', pk:'wedding', tag:'Forever', name:'Beach Wedding & Vow Renewal', img:'vow-ceremony', pos:'50% 66%',
     sum:'A barefoot ceremony under a draped floral arch, with your loved ones, the lagoon and the palms as witnesses.',
     duration:'Half day', guests:'2–40 guests', time:'Late afternoon',
     inc:['Ceremony setup with draped white arch and flowers','Petal-lined aisle and guest seating','Celebrant-led symbolic ceremony','Symbolic certificate signing','Flower garlands for the couple','Mocktail toast and celebration'],
     add:['Bridal bouquet & flower crown','Photographer & drone film','Bodu Beru drumming','Wedding dinner or banquet','Cake'],
     notes:['Ceremonies are symbolic and not legally binding.','Bring your own rings and outfits; we can advise on local options.'],
     wa:"Hi! We'd like to plan a beach wedding or vow renewal on Thoddoo." },
-  { id:'honeymoon', pk:'dinner', tag:'Just married', name:'Honeymoon Celebrations', img:'still-arch-dinner',
+  { id:'honeymoon', pk:'dinner', tag:'Just married', name:'Honeymoon Celebrations', img:'heart-hands', pos:'50% 60%',
     sum:'Turn your honeymoon into a story: a dressed room, a surprise by the sea and memories captured from above.',
     duration:'Room décor + an evening', guests:'2 guests', time:'Any day of your stay',
     inc:['Honeymoon room décor with petals and towel art','Candles and a handwritten welcome note','Fresh island fruit platter','Private beach dinner for two','Personal touches in your colours'],
     add:['Drone & beach photoshoot','Sandbank picnic','Cake','Sunset cruise (local partner)'],
     notes:['Tell us your guesthouse and arrival time so we can coordinate with your host.','Also a thoughtful surprise gift from family or friends back home.'],
     wa:"Hi! We're on our honeymoon on Thoddoo and would love a special celebration." },
-  { id:'photo', pk:'photo', tag:'From above', name:'Drone & Beach Photoshoot', img:'aerial-shore-2',
+  { id:'photo', pk:'photo', tag:'From above', name:'Drone & Beach Photoshoot', img:'aerial-shore-3', pos:'50% 40%',
     sum:'Breathtaking aerial and beach photos on Thoddoo\'s whitest sand and clearest water, the perfect keepsake.',
     duration:'30–90 minutes', guests:'Couples, families & groups', time:'Golden hour',
     inc:['Professional photo session on the beach','Drone aerial photos','Location scouting for the best light','Posing guidance for natural moments','Edited photos delivered digitally'],
     add:['Short cinematic drone film','Outfit change','Flower crown & bouquet','Combine with a dinner setup'],
     notes:['Best at sunrise or the hour before sunset.','Drone flights depend on weather and local rules.'],
     wa:"Hi! I'd like to book a drone and beach photoshoot on Thoddoo." },
-  { id:'celebrate', pk:'dinner', tag:'Surprise', name:'Birthdays & Anniversaries', img:'still-family-dinner',
+  { id:'celebrate', pk:'dinner', tag:'Surprise', name:'Birthdays & Anniversaries', img:'family-heart', pos:'50% 58%',
     sum:'Roses, lights and a table by the sea: a surprise celebration for the people who matter most.',
     duration:'1–3 hours', guests:'2–20+ guests', time:'Day or evening',
     inc:['Themed décor in your colours','Floral frame, roses and fairy lights','Custom wooden name or age sign','Table setup by the sea','Celebration cake','Fresh juices and mocktails'],
     add:['Dinner for the group','Balloons','Photographer','Music speaker'],
     notes:['We can set up while you keep the guest of honour busy.','Family and kids\' celebrations welcome.'],
     wa:"Hi! I'd like to plan a birthday or anniversary surprise on Thoddoo." },
-  { id:'banquet', pk:'wedding', tag:'Together', name:'Group Dinners & Beach Banquets', img:'still-banquet',
+  { id:'banquet', pk:'wedding', tag:'Together', name:'Group Dinners & Beach Banquets', img:'wedding-group', pos:'50% 45%',
     sum:'Long tables, lanterns and fresh island food on the sand, for families, groups, retreats and wedding parties.',
     duration:'3–4 hours', guests:'10–100+ guests', time:'Evening',
     inc:['Long-table beach setup with linen and décor','Lanterns, candles and string lights','Buffet or set menu with fresh local food','Fresh juices and mocktails','Service staff, set-up and clear-up'],
@@ -964,20 +963,16 @@ const PACKAGES = [
 
 /* Gallery: Wooden Heart photos only */
 const GALLERY = [
-  ['wedding-group','Beach wedding party under a draped white arch'],
+  ['celebrant-ceremony','Celebrant-led beach ceremony under a white floral arch'],
+  ['palm-couple','Couple posing under the leaning palms of Thoddoo'],
   ['couple-lift','Couple celebrating on the shore in front of the turquoise lagoon'],
-  ['family-heart','Family making a heart arch around the bride on the beach'],
-  ['dinner-night','Candlelit beach dinner under an illuminated floral canopy'],
-  ['beach-embrace','Couple embracing on the white sand'],
-  ['beach-walk-3','Couple walking hand in hand along the beach'],
-  ['aerial-shore-1','Drone view of a couple on the shoreline'],
-  ['aerial-shore-3','Aerial view of a couple at the water\'s edge']
+  ['dinner-night','Candlelit beach dinner under an illuminated floral canopy']
 ];
 
 // Experience cards
 $('#cards').innerHTML = EXPERIENCES.map((e, i) => `
   <article class="card rv">
-    <div class="ph"><img src="media/${e.img}.webp" alt="${esc(e.name)}" loading="lazy"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(e.name)}</h3></div>
+    <div class="ph"><img src="media/${e.img}.webp" alt="${esc(e.name)}" loading="lazy"${e.pos ? ` style="object-position:${e.pos}"` : ''}><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(e.name)}</h3></div>
     <p class="sum">${esc(e.sum)}</p>
     <div class="meta"><span><svg><use href="#i-clock"/></svg>${esc(e.duration)}</span><span><svg><use href="#i-users"/></svg>${esc(e.guests)}</span></div>
     <div class="acts">

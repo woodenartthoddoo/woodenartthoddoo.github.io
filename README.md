@@ -13,6 +13,7 @@ One-page website for Wooden Heart Events, an event styling team on Thoddoo, Alif
   - `band-banquet.mp4` — night banquet drone film behind the closing "Your unforgettable moment" banner
   - `sunset-kiss`, `vow-ceremony` (About section), `proposal-yes` (Proposal card), `couple-lift`, `family-heart` (Gallery) — high-quality photos from the photographer
   - `hero-aerial-tall.mp4` / `hero-aerial-wide.mp4` (+ `.jpg` posters) — slow-motion drone films for the full-screen homepage opening: vertical for phones, horizontal for computers (only one is downloaded per device)
+  - `palm-arch-dinner` (Romantic dinner card), `heart-hands` (Honeymoon card), `celebrant-ceremony`, `palm-couple` (Gallery) — photographer-quality photos; blurry video stills were removed from all cards
   - `og-image.jpg` — the preview image shown when the link is shared on WhatsApp, Facebook, etc.
   - `reel-*.mp4` — short vertical clips for the "Moments in motion" section (each clip used once)
   - `still-*.webp` — stills taken from the videos
