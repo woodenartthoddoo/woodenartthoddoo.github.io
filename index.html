@@ -48,7 +48,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--pearl);color:var(--text);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{display:block;max-width:100%}
 a{color:inherit}
@@ -168,15 +168,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* About */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
 @media (max-width:940px){.about-grid{grid-template-columns:1fr}}
-.collage{position:relative;padding:0 16% 12% 0}
-.collage .a{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
-.collage .a img{width:100%;height:100%;object-fit:cover}
-.collage .b{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:9/14;border-radius:var(--r);overflow:hidden;border:8px solid var(--pearl);box-shadow:var(--shadow)}
-.collage .b img{width:100%;height:100%;object-fit:cover}
-.collage .badge{position:absolute;left:-12px;top:28px;background:var(--night);color:#fff;border-radius:16px;padding:18px 22px;box-shadow:var(--shadow);display:grid;gap:4px}
-.collage .badge b{font:400 34px/1 var(--serif);color:var(--gold)}
-.collage .badge span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-@media (max-width:520px){.collage .badge{left:10px;top:10px;padding:14px 16px}.collage .badge b{font-size:28px}}
+.collage{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.collage .a,.collage .b{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin:0}
+.collage .a{aspect-ratio:4/5}
+.collage .b{aspect-ratio:3/4;margin-top:22%}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .a img{object-position:50% 62%}
+.collage .b img{object-position:50% 68%}
+.collage .badge{position:absolute;left:calc(56.5% + 8px);top:0;background:var(--night);color:#fff;border-radius:16px;padding:16px 20px;box-shadow:var(--shadow);display:grid;gap:4px}
+.collage .badge b{font:400 32px/1 var(--serif);color:var(--gold)}
+.collage .badge span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+@media (max-width:520px){.collage{gap:10px}.collage .badge{padding:11px 13px;left:calc(56.5% + 5px)}.collage .badge b{font-size:24px}.collage .badge span{font-size:9px;letter-spacing:.12em}}
 .about-copy .big{font:400 clamp(19px,1.7vw,23px)/1.5 var(--serif);color:var(--ink);margin:24px 0 18px}
 .about-copy p + p{margin-top:14px}
 .values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
@@ -263,11 +265,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .reel-nav button:hover{background:rgba(255,255,255,.1)}
 
 /* Gallery */
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;aspect-ratio:2/1.25}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:16px;aspect-ratio:16/15}
 .gal button:first-child{grid-column:span 2;grid-row:span 2}
 @media (max-width:760px){.gal button{aspect-ratio:4/5}.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;aspect-ratio:auto;gap:10px}.gal button:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}}
 .gal button{display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;position:relative;border-radius:var(--r-s);overflow:hidden;background:var(--shell)}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1s var(--ease)}
 .gal button:hover img{transform:scale(1.05)}
 .gal-foot{display:flex;justify-content:center;margin-top:40px}
 dialog.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0}
@@ -368,21 +370,40 @@ details p{padding:0 22px 22px;font-size:15px;color:var(--muted)}
 .band .ctas{justify-content:center}
 
 /* Footer */
-footer{background:var(--pearl);padding:80px 0 30px;font-size:14.5px}
-.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
-@media (max-width:900px){.f-grid{grid-template-columns:1fr 1fr}.f-brand{grid-column:1/-1}}
-@media (max-width:480px){.f-grid{grid-template-columns:1fr}}
-.f-brand img{width:120px;height:auto}
-.f-brand p{margin-top:18px;max-width:36ch;color:var(--muted)}
-.f-social{display:flex;gap:10px;margin-top:20px}
-.f-social a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:background .2s,color .2s}
-.f-social a:hover{background:var(--night);color:#fff}
-.f-social svg{width:19px;height:19px}
-footer h4{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);margin:10px 0 18px}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-footer a{text-decoration:none;color:var(--ink)}
-footer ul a:hover{color:var(--gold-2)}
-.f-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer{background:var(--night);color:rgba(255,255,255,.72);padding:0 0 28px;font-size:14px;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(700px 360px at 85% 0%,rgba(201,164,106,.14),transparent 70%)}
+footer .wrap{position:relative}
+.f-contact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-d);border:1px solid var(--line-d);border-radius:20px;overflow:hidden;transform:translateY(-1px);margin-top:72px}
+.f-contact a,.f-contact div{display:flex;align-items:center;gap:16px;padding:24px 26px;background:var(--night);text-decoration:none;color:#fff;transition:background .25s}
+.f-contact a:hover{background:var(--night-2)}
+.f-ico{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,164,106,.45);color:var(--gold);background:rgba(201,164,106,.08)}
+.f-ico svg{width:21px;height:21px}
+.f-contact small{display:block;font:700 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.f-contact b{font:400 18px/1.25 var(--serif);color:#fff;letter-spacing:.01em}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:44px;margin-top:64px}
+.f-brand .plate{display:inline-grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--pearl);box-shadow:0 0 0 6px rgba(201,164,106,.18)}
+.f-brand .plate img{width:70px;height:auto}
+.f-brand p{margin-top:22px;max-width:34ch;line-height:1.75}
+.f-social{display:flex;gap:10px;margin-top:22px}
+.f-social a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-d);display:grid;place-items:center;color:#fff;transition:background .25s,border-color .25s,color .25s}
+.f-social a:hover{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.f-social svg{width:18px;height:18px}
+footer h4{font:700 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:8px 0 22px;display:flex;align-items:center;gap:10px}
+footer h4::after{content:"";width:24px;height:1px;background:rgba(201,164,106,.5)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+footer ul li{line-height:1.45}
+footer a{text-decoration:none;color:rgba(255,255,255,.78);transition:color .2s}
+footer ul a:hover{color:var(--gold)}
+.f-facts li{display:grid;gap:2px}
+.f-facts small{font:700 9.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.f-facts span{color:#fff}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:60px;padding-top:24px;border-top:1px solid var(--line-d);font-size:12.5px;color:rgba(255,255,255,.5);letter-spacing:.02em}
+.f-bottom .totop{display:inline-flex;align-items:center;gap:10px;color:#fff;font:700 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.f-bottom .totop i{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-d);display:grid;place-items:center;transition:background .25s,color .25s}
+.f-bottom .totop:hover i{background:var(--gold);color:var(--night)}
+.f-bottom .totop svg{width:15px;height:15px}
+@media (max-width:900px){.f-contact{grid-template-columns:1fr}.f-grid{grid-template-columns:1fr 1fr;gap:40px 24px}.f-brand{grid-column:1/-1}}
+@media (max-width:560px){.f-contact{margin-top:52px}.f-contact a,.f-contact div{padding:18px 18px;gap:14px}.f-ico{width:42px;height:42px}.f-contact b{font-size:16px}.f-grid{margin-top:48px}.f-facts{grid-column:1/-1}.f-brand .plate{width:92px;height:92px}.f-brand .plate img{width:58px}.f-bottom{flex-direction:column-reverse;align-items:flex-start;margin-top:44px}}
 
 /* Detail dialog */
 dialog.detail{border:0;padding:0;width:min(940px,calc(100% - 24px));max-height:calc(100dvh - 32px);border-radius:24px;background:var(--white);color:var(--text);box-shadow:0 40px 90px -20px rgba(0,0,0,.5);overflow:hidden}
@@ -415,6 +436,29 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
   .dlg .body{overflow:visible}
 }
 
+/* Mobile refinement: calmer, more elegant type scale */
+@media (max-width:560px){
+  body{font-size:15px;line-height:1.7}
+  section{padding-block:68px}
+  h1,.hero h1{font-size:35px;line-height:1.08}
+  h2{font-size:28px !important;line-height:1.14}
+  .lead,.hero .lead{font-size:15px;line-height:1.7}
+  .kicker{font-size:10px;letter-spacing:.2em}
+  .btn{padding:14px 20px;font-size:13px}
+  .bar{height:60px;padding:0 8px 0 12px;border-radius:16px}
+  .brand{gap:8px}.brand .heart{width:32px}.brand .word img{width:104px}.brand .word small{font-size:7px;letter-spacing:.26em}
+  .card h3{font-size:21px}
+  .pk h3{font-size:24px}
+  .stats b{font-size:19px}.stats span{font-size:12.5px}
+  .band h2{font-size:29px !important}
+  .contact h3{font-size:23px}
+  .promise b{font-size:19px}
+  .faq summary{font-size:15.5px}
+  .dlg h3{font-size:26px}
+  .collage .badge b{font-size:22px}
+  .fab{width:52px;height:52px}.fab svg{width:26px;height:26px}
+}
+
 /* Floating WhatsApp */
 .fab{position:fixed;z-index:50;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 28px rgba(31,168,85,.45);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
 .fab.show{opacity:1;transform:none;pointer-events:auto}
@@ -433,6 +477,7 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4h.1c6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.3-6.2-3.5-8.3ZM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.5 4.4-9.9 9.9-9.9 2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.5-4.4 9.9-9.9 9.9Zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></g></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
@@ -512,8 +557,8 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
 <section id="about">
   <div class="wrap about-grid">
     <div class="collage rv">
-      <div class="a"><img src="media/dinner-night.webp" alt="Candlelit beach dinner under an illuminated floral canopy" loading="lazy" width="1200" height="1467"></div>
-      <div class="b"><img src="media/aerial-shore-1.webp" alt="Drone photo of a couple on Thoddoo's shoreline" loading="lazy" width="1200" height="1600"></div>
+      <div class="a"><img src="media/sunset-kiss.webp" alt="Couple at sunset in front of a white rose heart arch on Thoddoo" loading="lazy" width="1200" height="1600"></div>
+      <div class="b"><img src="media/vow-ceremony.webp" alt="Bride and groom exchanging vows under a draped beach arch" loading="lazy" width="1200" height="1600"></div>
       <div class="badge"><b>2021</b><span>Est. on Thoddoo</span></div>
     </div>
     <div class="about-copy rv">
@@ -667,7 +712,7 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
         <p class="note">Nothing is stored on this website. Your message goes straight to our WhatsApp.</p>
       </form>
       <aside class="contact rv">
-        <img src="media/still-roses-setup.webp" alt="" loading="lazy" width="720" height="1280">
+        <img src="media/still-island-aerial.webp" alt="" loading="lazy" width="720" height="1280">
         <div class="in">
           <h3>Speak with our team</h3>
           <dl>
@@ -724,9 +769,14 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
 
 <footer>
   <div class="wrap">
+    <div class="f-contact">
+      <a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470"><span class="f-ico"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>+960 770 1470</b></span></a>
+      <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener"><span class="f-ico"><svg><use href="#i-ig"/></svg></span><span><small>Instagram</small><b>@woodenheart_events</b></span></a>
+      <div><span class="f-ico"><svg><use href="#i-pin"/></svg></span><span><small>Based in</small><b>Thoddoo, Alif Alif Atoll</b></span></div>
+    </div>
     <div class="f-grid">
       <div class="f-brand">
-        <img src="images/logo.webp" alt="Wooden Heart" width="120" height="142">
+        <span class="plate"><img src="images/logo.webp" alt="Wooden Heart" width="120" height="142" loading="lazy"></span>
         <p>Thoddoo's leading event management brand since 2021. Romantic dinners, proposals, beach weddings and celebrations, crafted with heart.</p>
         <div class="f-social">
           <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
@@ -734,10 +784,15 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
         </div>
       </div>
       <div><h4>Experiences</h4><ul id="footList"></ul></div>
-      <div><h4>Explore</h4><ul><li><a href="#about">About us</a></li><li><a href="#packages">Packages</a></li><li><a href="#moments">Moments</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#island">Discover Thoddoo</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470">WhatsApp +960 770 1470</a></li><li><a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener">@woodenheart_events</a></li><li>Thoddoo, Alif Alif Atoll, Maldives</li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#about">About us</a></li><li><a href="#packages">Packages</a></li><li><a href="#moments">Moments</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#island">Discover Thoddoo</a></li><li><a href="#how">How we work</a></li><li><a href="#enquire">Enquire</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="f-facts"><h4>Good to know</h4><ul>
+        <li><small>Location</small><span>Thoddoo, Alif Alif Atoll, Maldives</span></li>
+        <li><small>Getting here</small><span>Speedboat from Malé, ~1.5 hrs</span></li>
+        <li><small>Best season</small><span>December to April</span></li>
+        <li><small>Planning</small><span>Tailor-made quotes on WhatsApp</span></li>
+      </ul></div>
     </div>
-    <div class="f-bottom"><span>© <span id="yr">2026</span> Wooden Heart Events · Thoddoo, Maldives</span><span>Crafting moments since 2021</span></div>
+    <div class="f-bottom"><span>© <span id="yr">2026</span> Wooden Heart Events · Thoddoo, Maldives. All rights reserved.</span><a class="totop" href="#top">Back to top <i><svg><use href="#i-up"/></svg></i></a></div>
   </div>
 </footer>
 
@@ -783,7 +838,7 @@ const EXPERIENCES = [
     add:['Custom wooden name sign','Petal heart on the sand','Celebration cake','Photographer','Drone photos','Lantern-lit pathway'],
     notes:['Menu options include grilled reef fish, chicken and vegetarian dishes.','Held on the beach nearest your stay, the bikini beach or a sandbank.','Arrive a little before sunset for the most magical light.'],
     wa:"Hi! I'd like to book a romantic beach dinner on Thoddoo." },
-  { id:'proposal', pk:'proposal', tag:'Say yes', name:'Marriage Proposal', img:'still-heart-lights',
+  { id:'proposal', pk:'proposal', tag:'Say yes', name:'Marriage Proposal', img:'proposal-yes',
     sum:'You bring the ring. We create the scene, keep the secret and capture the moment of yes.',
     duration:'Setup for your moment', guests:'2 guests', time:'Sunset or night',
     inc:['Private planning on WhatsApp','"Marry Me" or custom wooden sign','Flower arch or draped canopy','Petal path and petal heart','Candles, lanterns and fairy lights','Mocktails to celebrate','Discreet team on standby'],
@@ -869,10 +924,14 @@ const PACKAGES = [
 /* Gallery: Wooden Heart photos only */
 const GALLERY = [
   ['wedding-group','Beach wedding party under a draped white arch'],
+  ['couple-lift','Couple celebrating on the shore in front of the turquoise lagoon'],
   ['couple-portrait','Bride in a flower crown with her groom'],
+  ['family-heart','Family making a heart arch around the bride on the beach'],
+  ['dinner-night','Candlelit beach dinner under an illuminated floral canopy'],
+  ['beach-embrace','Couple embracing on the white sand'],
   ['beach-walk-3','Couple walking hand in hand along the beach'],
-  ['aerial-shore-3','Aerial view of a couple at the water\'s edge'],
-  ['beach-embrace','Couple embracing on the white sand']
+  ['aerial-shore-1','Drone view of a couple on the shoreline'],
+  ['aerial-shore-3','Aerial view of a couple at the water\'s edge']
 ];
 
 // Experience cards
