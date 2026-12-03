@@ -213,12 +213,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .exp{background:var(--shell)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 @media (max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.cards{grid-template-columns:1fr}.card .ph{aspect-ratio:4/3}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
 .card{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-s);display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;transition:transform .35s var(--ease),box-shadow .35s}
 .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--night-2)}
+.card .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--night-2)}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .card:hover .ph img{transform:scale(1.06)}
+.card .ph.fit::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(22px) brightness(.62) saturate(1.1)}
+.card .ph.fit img{position:relative;object-fit:contain}
 .card .ph::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,rgba(14,42,44,.8))}
 .card .num{position:absolute;left:16px;top:16px;z-index:1;font:italic 500 14px/1 var(--serif);color:#fff;background:rgba(14,42,44,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:8px 11px;border-radius:999px}
 .card h3{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;color:#fff;font-size:24px;line-height:1.15}
@@ -683,7 +685,7 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
   <div class="wrap isl">
     <div class="isl-media rv">
       <figure><img src="media/island-cycling.webp" alt="Couple cycling past Thoddoo's farms and palms" loading="lazy" width="1200" height="1600"></figure>
-      <figure><img src="media/still-palm-road.webp" alt="Aerial view of a palm-lined road on Thoddoo" loading="lazy" width="720" height="1280"></figure>
+      <figure><img src="media/island-shore.webp" alt="Drone view of Thoddoo's white beach, palms and turquoise lagoon" loading="lazy" width="720" height="1280"></figure>
     </div>
     <div class="rv">
       <div class="kicker"><b>06</b><i></i><span>Discover Thoddoo</span></div>
@@ -913,14 +915,14 @@ const EXPERIENCES = [
     add:['Dinner for the group','Balloons','Photographer','Music speaker'],
     notes:['We can set up while you keep the guest of honour busy.','Family and kids\' celebrations welcome.'],
     wa:"Hi! I'd like to plan a birthday or anniversary surprise on Thoddoo." },
-  { id:'banquet', pk:'wedding', tag:'Together', name:'Group Dinners & Beach Banquets', img:'wedding-group', pos:'50% 45%',
+  { id:'banquet', pk:'wedding', tag:'Together', name:'Group Dinners & Beach Banquets', img:'wedding-group', fit:true,
     sum:'Long tables, lanterns and fresh island food on the sand, for families, groups, retreats and wedding parties.',
     duration:'3–4 hours', guests:'10–100+ guests', time:'Evening',
     inc:['Long-table beach setup with linen and décor','Lanterns, candles and string lights','Buffet or set menu with fresh local food','Fresh juices and mocktails','Service staff, set-up and clear-up'],
     add:['Bodu Beru drumming','Bonfire','Drone video','Photo corner'],
     notes:['Menus are agreed with you in advance.','Ideal for group tours, retreats and celebrations.'],
     wa:"Hi! I'd like to ask about a group dinner or beach banquet on Thoddoo." },
-  { id:'events', pk:'wedding', tag:'Island-wide', name:'Island Events & Décor', img:'light-tunnel',
+  { id:'events', pk:'wedding', tag:'Island-wide', name:'Island Events & Décor', img:'light-tunnel', fit:true,
     sum:'Light tunnels, stages and floral installations for local weddings, festivals and island celebrations.',
     duration:'Agreed with you', guests:'Any size', time:'Day or evening',
     inc:['Concept, design and full styling','Stage, arches and entrance installations','Fairy-light curtains and tunnels','Floral arrangements','Set-up before guests arrive and take-down after'],
@@ -972,7 +974,7 @@ const GALLERY = [
 // Experience cards
 $('#cards').innerHTML = EXPERIENCES.map((e, i) => `
   <article class="card rv">
-    <div class="ph"><img src="media/${e.img}.webp" alt="${esc(e.name)}" loading="lazy"${e.pos ? ` style="object-position:${e.pos}"` : ''}><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(e.name)}</h3></div>
+    <div class="ph${e.fit ? ' fit' : ''}"${e.fit ? ` style="--bg:url(media/${e.img}.webp)"` : ''}><img src="media/${e.img}.webp" alt="${esc(e.name)}" loading="lazy"${e.pos ? ` style="object-position:${e.pos}"` : ''}><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(e.name)}</h3></div>
     <p class="sum">${esc(e.sum)}</p>
     <div class="meta"><span><svg><use href="#i-clock"/></svg>${esc(e.duration)}</span><span><svg><use href="#i-users"/></svg>${esc(e.guests)}</span></div>
     <div class="acts">
