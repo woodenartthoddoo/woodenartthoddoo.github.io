@@ -121,6 +121,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;color:#fff;overflow:hidden;padding:128px 0 0;isolation:isolate;background:radial-gradient(900px 520px at 78% 38%,rgba(201,164,106,.22),transparent 65%),radial-gradient(700px 500px at 10% 90%,rgba(63,167,163,.12),transparent 60%),linear-gradient(160deg,#0B1820 0%,#10283A 55%,#0B1820 100%)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
 .hero .wrap{width:100%}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.9;transform:scale(1.03)}
+.hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(10,22,30,.93) 0%,rgba(10,22,30,.78) 45%,rgba(10,22,30,.55) 100%),linear-gradient(180deg,rgba(10,22,30,.35),transparent 30%,transparent 70%,rgba(10,22,30,.9)),radial-gradient(800px 480px at 78% 40%,rgba(201,164,106,.18),transparent 65%)}
+@media (max-width:980px){.hero-shade{background:linear-gradient(180deg,rgba(10,22,30,.88) 0%,rgba(10,22,30,.8) 55%,rgba(10,22,30,.92) 100%)}}
 .hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(36px,5vw,72px);align-items:center}
 .hero .kicker{color:var(--gold)}
 .hero .kicker b{color:#fff}
@@ -522,6 +525,8 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
 
 <!-- HERO -->
 <section class="hero" id="top">
+  <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="media/hero-bg.jpg" aria-hidden="true"><source src="media/hero-bg.mp4" type="video/mp4"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-grid">
       <div>
