@@ -117,56 +117,68 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .menu-btn{display:grid}
 }
 
-/* Hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;color:#fff;overflow:hidden;padding:128px 0 0;isolation:isolate;background:radial-gradient(900px 520px at 78% 38%,rgba(201,164,106,.22),transparent 65%),radial-gradient(700px 500px at 10% 90%,rgba(63,167,163,.12),transparent 60%),linear-gradient(160deg,#0B1820 0%,#10283A 55%,#0B1820 100%)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+/* Hero: full-screen aerial film */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate;background:var(--night) url(media/hero-aerial-wide.jpg) center/cover;padding:0 0 clamp(64px,10vh,110px)}
+.hero-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero-v{filter:saturate(1.3) contrast(1.06) brightness(1.04)}
+.hero-v.wide{transform:scaleX(-1)}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,18,24,.78) 0%,rgba(8,18,24,.42) 36%,rgba(8,18,24,0) 62%),linear-gradient(0deg,rgba(8,18,24,.7) 0%,rgba(8,18,24,0) 42%),linear-gradient(180deg,rgba(8,18,24,.5) 0%,rgba(8,18,24,0) 24%)}
 .hero .wrap{width:100%}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.9;transform:scale(1.03)}
-.hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(10,22,30,.93) 0%,rgba(10,22,30,.78) 45%,rgba(10,22,30,.55) 100%),linear-gradient(180deg,rgba(10,22,30,.35),transparent 30%,transparent 70%,rgba(10,22,30,.9)),radial-gradient(800px 480px at 78% 40%,rgba(201,164,106,.18),transparent 65%)}
-@media (max-width:980px){.hero-shade{background:linear-gradient(180deg,rgba(10,22,30,.88) 0%,rgba(10,22,30,.8) 55%,rgba(10,22,30,.92) 100%)}}
-.hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(36px,5vw,72px);align-items:center}
+.hero-copy{max-width:640px}
 .hero .kicker{color:var(--gold)}
 .hero .kicker b{color:#fff}
-.hero h1{color:#fff;font-size:clamp(42px,5.6vw,86px);font-weight:400;line-height:1.03}
+.hero h1{color:#fff;font-size:clamp(42px,5.4vw,80px);font-weight:400;line-height:1.03;text-shadow:0 2px 30px rgba(0,0,0,.25)}
 .hero h1 em{color:var(--gold)}
-.hero .lead{max-width:50ch;margin-top:24px;font-size:clamp(16px,1.25vw,18px);color:rgba(255,255,255,.82)}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.stage{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:center;padding-block:28px}
-.vcard{position:relative;margin:0;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--night-2);border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
-.vcard:nth-child(1){transform:translateY(30px)}
-.vcard:nth-child(2){transform:translateY(-30px)}
-.vcard:nth-child(3){transform:translateY(30px)}
-.vcard video{width:100%;height:100%;object-fit:cover}
-.vcard::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(8,18,24,.85));pointer-events:none}
-.vcard figcaption{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font:400 17px/1.2 var(--serif);color:#fff}
-.vcard figcaption small{display:block;font:700 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line-d)}
-.stats div{padding:24px 24px 30px 0;display:grid;gap:4px;align-content:start}
-.stats div + div{padding-left:24px;border-left:1px solid var(--line-d)}
-.stats b{font:400 clamp(22px,2.2vw,30px)/1.1 var(--serif);color:#fff}
-.stats span{font-size:14px;color:rgba(255,255,255,.7);line-height:1.5}
-@media (max-width:980px){
-  .hero{padding-top:118px}
-  .hero-grid{grid-template-columns:1fr}
-  .stage{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding-inline:max(20px,env(safe-area-inset-left,0px));padding-block:0;scroll-padding-inline:20px}
-  .stage::-webkit-scrollbar{display:none}
-  .vcard{scroll-snap-align:start}
-  .vcard:nth-child(n){transform:none}
+.hero .lead{max-width:44ch;margin-top:22px;font-size:clamp(15.5px,1.2vw,18px);color:rgba(255,255,255,.88)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-cap{position:absolute;right:max(24px,calc((100% - var(--wrap)) / 2 + 24px));bottom:clamp(64px,10vh,110px);display:flex;align-items:center;gap:8px;font:700 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.hero-cap svg{width:14px;height:14px;color:var(--gold)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font:700 9.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.75);text-decoration:none}
+.scroll-cue i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:760px){
+  .hero{background-image:url(media/hero-aerial-tall.jpg);padding-bottom:max(34px,env(safe-area-inset-bottom,0px))}
+  .hero-shade{background:linear-gradient(0deg,rgba(8,18,24,.94) 0%,rgba(8,18,24,.7) 34%,rgba(8,18,24,0) 62%),linear-gradient(180deg,rgba(8,18,24,.45) 0%,rgba(8,18,24,0) 20%)}
+  .hero-cap,.scroll-cue{display:none}
+  .ctas{margin-top:24px}
 }
-@media (min-width:600px) and (max-width:980px){.stage{grid-auto-columns:38%}}
-@media (max-width:560px){.hero .lead{margin-top:18px;font-size:15.5px}.ctas{margin-top:24px}.stage{margin-top:6px}}
+@media (max-height:640px) and (max-width:760px){.hero .lead{display:none}}
+
+/* Highlights strip */
+.highlights{background:var(--night);color:#fff;padding:0;border-bottom:1px solid var(--line-d)}
+.hl{display:grid;grid-template-columns:repeat(4,1fr)}
+.hl > div{display:flex;gap:16px;align-items:flex-start;padding:34px 26px 36px}
+.hl > div + div{border-left:1px solid var(--line-d)}
+.hl > div:first-child{padding-left:0}
+.hl .ic,.mq i,.k-ic{flex:none;display:grid;place-items:center;border-radius:50%}
+.hl .ic{width:48px;height:48px;border:1px solid rgba(201,164,106,.5);color:var(--gold);background:rgba(201,164,106,.08)}
+.hl .ic svg{width:22px;height:22px}
+.hl b{display:block;font:400 21px/1.15 var(--serif);color:#fff;margin:2px 0 6px}
+.hl p{margin:0}
+.hl span{display:block;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.66)}
 @media (max-width:860px){
-  .stats{grid-template-columns:1fr 1fr}
-  .stats div:nth-child(3){padding-left:0;border-left:0}
-  .stats div:nth-child(n+3){border-top:1px solid var(--line-d)}
+  .hl{grid-template-columns:1fr 1fr}
+  .hl > div{padding:24px 16px 26px}
+  .hl > div:nth-child(odd){padding-left:0;border-left:0}
+  .hl > div:nth-child(n+3){border-top:1px solid var(--line-d)}
+}
+@media (max-width:560px){
+  .hl > div{flex-direction:column;gap:12px}
+  .hl .ic{width:40px;height:40px}.hl .ic svg{width:19px;height:19px}
+  .hl b{font-size:17.5px;margin:0 0 4px}.hl span{font-size:12.5px}
 }
 
 /* Marquee */
-.marquee{background:var(--night);color:var(--gold-soft);overflow:hidden;padding:20px 0;border-top:1px solid var(--line-d)}
-.marquee .track{display:flex;width:max-content;animation:mq 45s linear infinite}
-.marquee span{font:italic 400 21px/1 var(--serif);white-space:nowrap;display:flex;align-items:center;gap:40px;padding-right:40px}
-.marquee span::after{content:"✦";font-style:normal;font-size:11px;color:var(--gold)}
+.marquee{background:var(--shell);overflow:hidden;padding:18px 0;border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;width:max-content;animation:mq 70s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.mq{display:inline-flex;align-items:center;gap:14px;padding:0 34px;position:relative;font:600 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.mq::after{content:"";position:absolute;right:0;top:50%;width:5px;height:5px;transform:translate(50%,-50%) rotate(45deg);background:var(--gold)}
+.mq i{width:40px;height:40px;border:1px solid rgba(168,131,76,.4);color:var(--gold-2);background:var(--white);box-shadow:0 6px 14px -8px rgba(12,27,36,.35)}
+.mq i svg{width:19px;height:19px}
 @keyframes mq{to{transform:translateX(-50%)}}
+@media (max-width:560px){.marquee{padding:14px 0}.mq{padding:0 22px;gap:10px;font-size:10.5px;letter-spacing:.16em}.mq i{width:32px;height:32px}.mq i svg{width:16px;height:16px}}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
 
 /* About */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
@@ -177,7 +189,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .collage .b{aspect-ratio:3/4;margin-top:22%}
 .collage img{width:100%;height:100%;object-fit:cover}
 .collage .a img{object-position:50% 62%}
-.collage .b img{object-position:50% 68%}
+.collage .b img{object-position:50% 30%}
 .collage .badge{position:absolute;left:calc(56.5% + 8px);top:0;background:var(--night);color:#fff;border-radius:16px;padding:16px 20px;box-shadow:var(--shadow);display:grid;gap:4px}
 .collage .badge b{font:400 32px/1 var(--serif);color:var(--gold)}
 .collage .badge span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
@@ -270,7 +282,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Gallery */
 .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:16px;aspect-ratio:16/15}
 .gal button:first-child{grid-column:span 2;grid-row:span 2}
-@media (max-width:760px){.gal button{aspect-ratio:4/5}.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;aspect-ratio:auto;gap:10px}.gal button:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}}
+.gal button:last-child{grid-column:span 2}
+@media (max-width:760px){.gal button{aspect-ratio:4/5}.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;aspect-ratio:auto;gap:10px}.gal button:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}.gal button:last-child{aspect-ratio:4/3}}
 .gal button{display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;position:relative;border-radius:var(--r-s);overflow:hidden;background:var(--shell)}
 .gal img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1s var(--ease)}
 .gal button:hover img{transform:scale(1.05)}
@@ -302,7 +315,7 @@ dialog.lb::backdrop{background:rgba(8,18,24,.95)}
 .know{margin:14px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--r-s);overflow:hidden;background:var(--night);color:rgba(255,255,255,.8)}
 .know div{padding:16px 18px;display:grid;gap:5px;align-content:start}
 .know div + div{border-left:1px solid var(--line-d)}
-.know dt{font:700 10.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.know dt{display:flex;align-items:center;gap:8px;font:700 10.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .know dd{margin:0;font-size:13.5px;line-height:1.5}
 @media (max-width:640px){.know{grid-template-columns:1fr 1fr}.know div:nth-child(3){border-left:0}.know div:nth-child(n+3){border-top:1px solid var(--line-d)}}
 
@@ -310,7 +323,7 @@ dialog.lb::backdrop{background:rgba(8,18,24,.95)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
 @media (max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
-.steps li{padding:30px 26px;border-radius:var(--r);background:var(--white);border:1px solid var(--line)}
+.steps li{position:relative;padding:30px 26px;border-radius:var(--r);background:var(--white);border:1px solid var(--line)}
 .steps li::before{counter-increment:s;content:"0" counter(s);display:block;font:italic 400 44px/1 var(--serif);color:var(--gold);margin-bottom:22px}
 .steps h3{font-size:23px;margin-bottom:8px}
 .steps p{font-size:14.5px;color:var(--muted)}
@@ -439,6 +452,11 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
   .dlg .body{overflow:visible}
 }
 
+.know dt svg{width:17px;height:17px;flex:none}
+.s-ic{position:absolute;top:28px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--gold-soft);color:var(--gold-2);display:grid;place-items:center}
+.s-ic svg{width:22px;height:22px}
+.contact dl div{position:relative;padding-left:56px;min-height:42px}
+.contact dt svg{position:absolute;left:0;top:0;width:42px;height:42px;padding:10px;border-radius:50%;border:1px solid rgba(201,164,106,.55);background:rgba(201,164,106,.12);color:var(--gold)}
 /* Mobile refinement: calmer, more elegant type scale */
 @media (max-width:560px){
   body{font-size:15px;line-height:1.7}
@@ -452,7 +470,6 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
   .brand{gap:8px}.brand .heart{width:32px}.brand .word img{width:104px}.brand .word small{font-size:7px;letter-spacing:.26em}
   .card h3{font-size:21px}
   .pk h3{font-size:24px}
-  .stats b{font-size:19px}.stats span{font-size:12.5px}
   .band h2{font-size:29px !important}
   .contact h3{font-size:23px}
   .promise b{font-size:19px}
@@ -480,6 +497,17 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4h.1c6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.3-6.2-3.5-8.3ZM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.5 4.4-9.9 9.9-9.9 2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.5-4.4 9.9-9.9 9.9Zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9Z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></g></symbol>
+  <symbol id="i-palm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 21c.3-4.2 0-7.8-1-11"/><path d="M11.5 10C9.8 7.2 6.6 6.3 3.5 7.6c2.7.2 4.6 1.2 5.8 2.9"/><path d="M11.5 10c.6-3.2 3.4-5.2 6.9-4.9-2.4 1-3.8 2.5-4.4 4.4"/><path d="M11.5 10c-3 .1-5.4 2-6.2 5 1.8-1.7 3.8-2.6 6-2.7"/><path d="M11.5 10c3 .4 5.2 2.6 5.7 5.6-1.5-1.8-3.4-2.9-5.4-3.2"/><path d="M5 21h14"/></g></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h5l-.4 5.2a2.1 2.1 0 0 1-4.2 0Z"/><path d="M7.5 10.4V19M5 19h5"/><path d="M14 3h5l-.4 5.2a2.1 2.1 0 0 1-4.2 0Z"/><path d="M16.5 10.4V19M14 19h5"/></g></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M9.5 6 12 3l2.5 3L12 9Z"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8.5 7 10 4h4l1.5 3"/></g></symbol>
+  <symbol id="i-cake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M4 15.2c2.7 1.6 5.3 1.6 8 0s5.3-1.6 8 0"/><path d="M12 11V7.5"/><path d="M12 3.5c.9.9 1.1 1.8 0 2.7-1.1-.9-.9-1.8 0-2.7Z"/></g></symbol>
+  <symbol id="i-lights" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 5c6 4.5 14 4.5 20 0"/><path d="M6 7.6v1.6M12 8.9v1.6M18 7.6v1.6"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="13.3" r="2"/><circle cx="18" cy="12" r="2"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></g></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -525,37 +553,36 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="media/hero-bg.jpg" aria-hidden="true"><source src="media/hero-bg.mp4" type="video/mp4"></video>
+  <video class="hero-v" id="heroV" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <script>(function(){var v=document.getElementById('heroV'),t=matchMedia('(max-aspect-ratio: 1/1)').matches;v.className='hero-v '+(t?'tall':'wide');v.poster='media/hero-aerial-'+(t?'tall':'wide')+'.jpg';v.src='media/hero-aerial-'+(t?'tall':'wide')+'.mp4';})();</script>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="kicker"><b>Est. 2021</b><i></i><span>Thoddoo · Maldives</span></div>
-        <h1>Unforgettable moments, <em>crafted with heart.</em></h1>
-        <p class="lead">Wooden Heart Events is Thoddoo's leading event management brand. From candlelit beach dinners and surprise proposals to barefoot weddings and island celebrations, our team designs, styles and hosts every detail, so you can simply be present in the moment.</p>
-        <div class="ctas">
-          <a class="btn btn-wa" data-wa="Hi Wooden Heart Events! I'd like to plan something special on Thoddoo." href="https://wa.me/9607701470"><svg><use href="#i-wa"/></svg>Plan your moment</a>
-          <a class="btn btn-glass" href="#packages">Explore packages</a>
-        </div>
-      </div>
-      <div class="stage" aria-label="Wooden Heart Events in motion">
-        <figure class="vcard"><video autoplay muted loop playsinline preload="auto" poster="media/hero-dinners.jpg" aria-hidden="true"><source src="media/hero-dinners.mp4" type="video/mp4"></video><figcaption><small>Signature</small>Romantic dinners</figcaption></figure>
-        <figure class="vcard"><video autoplay muted loop playsinline preload="auto" poster="media/hero-weddings.jpg" aria-hidden="true"><source src="media/hero-weddings.mp4" type="video/mp4"></video><figcaption><small>Barefoot &amp; forever</small>Beach weddings</figcaption></figure>
-        <figure class="vcard"><video autoplay muted loop playsinline preload="auto" poster="media/hero-moments.jpg" aria-hidden="true"><source src="media/hero-moments.mp4" type="video/mp4"></video><figcaption><small>Captured from above</small>Moments to remember</figcaption></figure>
+    <div class="hero-copy">
+      <div class="kicker"><b>Est. 2021</b><i></i><span>Thoddoo · Maldives</span></div>
+      <h1>Unforgettable moments, <em>crafted with heart.</em></h1>
+      <p class="lead">Thoddoo's leading event management brand. Candlelit dinners, surprise proposals, barefoot weddings and island celebrations, designed, styled and hosted by our team.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" data-wa="Hi Wooden Heart Events! I'd like to plan something special on Thoddoo." href="https://wa.me/9607701470"><svg><use href="#i-wa"/></svg>Plan your moment</a>
+        <a class="btn btn-glass" href="#packages">Explore packages</a>
       </div>
     </div>
-    <div class="stats">
-      <div><b>Handcrafted</b><span>Signature wooden décor, made on Thoddoo</span></div>
-      <div><b>Tailor-made</b><span>Every setup designed around you</span></div>
-      <div><b>Island-wide</b><span>Beaches, sandbanks, guesthouses &amp; venues</span></div>
-      <div><b>Guest-first</b><span>Your satisfaction is our signature</span></div>
-    </div>
+  </div>
+  <div class="hero-cap"><svg><use href="#i-pin"/></svg>Filmed on Thoddoo</div>
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About us">Scroll<i></i></a>
+</section>
+
+<section class="highlights" aria-label="Why Wooden Heart">
+  <div class="wrap hl">
+    <div><span class="ic"><svg><use href="#i-hand"/></svg></span><p><b>Handcrafted</b><span>Signature wooden décor, made on Thoddoo</span></p></div>
+    <div><span class="ic"><svg><use href="#i-sparkle"/></svg></span><p><b>Tailor-made</b><span>Every setup designed around you</span></p></div>
+    <div><span class="ic"><svg><use href="#i-palm"/></svg></span><p><b>Island-wide</b><span>Beaches, sandbanks, guesthouses &amp; venues</span></p></div>
+    <div><span class="ic"><svg><use href="#i-star"/></svg></span><p><b>Guest-first</b><span>Your satisfaction is our signature</span></p></div>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track">
-  <span>Romantic beach dinners</span><span>Surprise proposals</span><span>Beach weddings &amp; vow renewals</span><span>Honeymoon celebrations</span><span>Drone photoshoots</span><span>Birthdays &amp; anniversaries</span><span>Beach banquets</span><span>Island events</span>
-  <span>Romantic beach dinners</span><span>Surprise proposals</span><span>Beach weddings &amp; vow renewals</span><span>Honeymoon celebrations</span><span>Drone photoshoots</span><span>Birthdays &amp; anniversaries</span><span>Beach banquets</span><span>Island events</span>
+  <span class="mq"><i><svg><use href="#i-glass"/></svg></i>Romantic beach dinners</span><span class="mq"><i><svg><use href="#i-ring"/></svg></i>Surprise proposals</span><span class="mq"><i><svg><use href="#i-heart"/></svg></i>Beach weddings &amp; vow renewals</span><span class="mq"><i><svg><use href="#i-moon"/></svg></i>Honeymoon celebrations</span><span class="mq"><i><svg><use href="#i-camera"/></svg></i>Drone photoshoots</span><span class="mq"><i><svg><use href="#i-cake"/></svg></i>Birthdays &amp; anniversaries</span><span class="mq"><i><svg><use href="#i-users"/></svg></i>Beach banquets</span><span class="mq"><i><svg><use href="#i-lights"/></svg></i>Island events &amp; décor</span>
+  <span class="mq"><i><svg><use href="#i-glass"/></svg></i>Romantic beach dinners</span><span class="mq"><i><svg><use href="#i-ring"/></svg></i>Surprise proposals</span><span class="mq"><i><svg><use href="#i-heart"/></svg></i>Beach weddings &amp; vow renewals</span><span class="mq"><i><svg><use href="#i-moon"/></svg></i>Honeymoon celebrations</span><span class="mq"><i><svg><use href="#i-camera"/></svg></i>Drone photoshoots</span><span class="mq"><i><svg><use href="#i-cake"/></svg></i>Birthdays &amp; anniversaries</span><span class="mq"><i><svg><use href="#i-users"/></svg></i>Beach banquets</span><span class="mq"><i><svg><use href="#i-lights"/></svg></i>Island events &amp; décor</span>
 </div></div>
 
 <!-- ABOUT -->
@@ -563,7 +590,7 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
   <div class="wrap about-grid">
     <div class="collage rv">
       <div class="a"><img src="media/sunset-kiss.webp" alt="Couple at sunset in front of a white rose heart arch on Thoddoo" loading="lazy" width="1200" height="1600"></div>
-      <div class="b"><img src="media/vow-ceremony.webp" alt="Bride and groom exchanging vows under a draped beach arch" loading="lazy" width="1200" height="1600"></div>
+      <div class="b"><img src="media/couple-portrait.webp" alt="Bride in a flower crown with her groom" loading="lazy" width="1200" height="1292"></div>
       <div class="badge"><b>2021</b><span>Est. on Thoddoo</span></div>
     </div>
     <div class="about-copy rv">
@@ -665,10 +692,10 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
         <div class="act"><span class="ic"><svg><use href="#i-temple"/></svg></span><div><b>Ancient temple site</b><span>Remains of an old Buddhist temple.</span></div></div>
       </div>
       <dl class="know">
-        <div><dt>Sunset</dt><dd>Around 6 pm all year</dd></div>
-        <div><dt>Best season</dt><dd>Dry Dec–Apr; showers May–Nov</dd></div>
-        <div><dt>Local island</dt><dd>Alcohol-free; modest dress in the village</dd></div>
-        <div><dt>Getting here</dt><dd>Speedboat from Malé, ~1.5 hrs</dd></div>
+        <div><dt><svg><use href="#i-sun"/></svg>Sunset</dt><dd>Around 6 pm all year</dd></div>
+        <div><dt><svg><use href="#i-leaf"/></svg>Best season</dt><dd>Dry Dec–Apr; showers May–Nov</dd></div>
+        <div><dt><svg><use href="#i-palm"/></svg>Local island</dt><dd>Alcohol-free; modest dress in the village</dd></div>
+        <div><dt><svg><use href="#i-boat"/></svg>Getting here</dt><dd>Speedboat from Malé, ~1.5 hrs</dd></div>
       </dl>
     </div>
   </div>
@@ -683,10 +710,10 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
       <p class="lede">One message is all it takes. We handle the planning, styling, set-up and clear-up, so you can simply enjoy the moment.</p>
     </div>
     <ol class="steps">
-      <li class="rv"><h3>Share your idea</h3><p>Message us on WhatsApp with your date, occasion and number of guests.</p></li>
-      <li class="rv"><h3>Receive your proposal</h3><p>We send a tailored plan with photos of our work and a clear, personal quote.</p></li>
-      <li class="rv"><h3>Perfect the details</h3><p>Choose colours, menu, extras and timing. We confirm everything in writing.</p></li>
-      <li class="rv"><h3>Live the moment</h3><p>Arrive to a flawless setup with our team on hand. We take care of the rest.</p></li>
+      <li class="rv"><span class="s-ic"><svg><use href="#i-chat"/></svg></span><h3>Share your idea</h3><p>Message us on WhatsApp with your date, occasion and number of guests.</p></li>
+      <li class="rv"><span class="s-ic"><svg><use href="#i-doc"/></svg></span><h3>Receive your proposal</h3><p>We send a tailored plan with photos of our work and a clear, personal quote.</p></li>
+      <li class="rv"><span class="s-ic"><svg><use href="#i-sliders"/></svg></span><h3>Perfect the details</h3><p>Choose colours, menu, extras and timing. We confirm everything in writing.</p></li>
+      <li class="rv"><span class="s-ic"><svg><use href="#i-sparkle"/></svg></span><h3>Live the moment</h3><p>Arrive to a flawless setup with our team on hand. We take care of the rest.</p></li>
     </ol>
     <div class="promise rv">
       <span class="ic"><svg><use href="#i-heart"/></svg></span>
@@ -721,9 +748,9 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
         <div class="in">
           <h3>Speak with our team</h3>
           <dl>
-            <div><dt>WhatsApp</dt><dd><a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470">+960 770 1470</a></dd></div>
-            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener">@woodenheart_events</a></dd></div>
-            <div><dt>Based in</dt><dd>Thoddoo, Alif Alif Atoll, Maldives</dd></div>
+            <div><dt><svg><use href="#i-wa"/></svg>WhatsApp</dt><dd><a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470">+960 770 1470</a></dd></div>
+            <div><dt><svg><use href="#i-ig"/></svg>Instagram</dt><dd><a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener">@woodenheart_events</a></dd></div>
+            <div><dt><svg><use href="#i-pin"/></svg>Based in</dt><dd>Thoddoo, Alif Alif Atoll, Maldives</dd></div>
           </dl>
           <a class="btn btn-wa" data-wa="Hi Wooden Heart Events! I'd like to plan something special on Thoddoo." href="https://wa.me/9607701470"><svg><use href="#i-wa"/></svg>Chat now</a>
         </div>
@@ -850,7 +877,7 @@ const EXPERIENCES = [
     add:['Hidden photographer','Heart of lights (drone view)','Romantic dinner after','Bouquet of flowers','Cake'],
     notes:['We agree a simple plan to bring your partner to the spot at the right time.','The wooden sign is yours to keep as a souvenir.'],
     wa:"Hi! I'm planning a proposal on Thoddoo and would love your help." },
-  { id:'wedding', pk:'wedding', tag:'Forever', name:'Beach Wedding & Vow Renewal', img:'still-ceremony',
+  { id:'wedding', pk:'wedding', tag:'Forever', name:'Beach Wedding & Vow Renewal', img:'vow-ceremony',
     sum:'A barefoot ceremony under a draped floral arch, with your loved ones, the lagoon and the palms as witnesses.',
     duration:'Half day', guests:'2–40 guests', time:'Late afternoon',
     inc:['Ceremony setup with draped white arch and flowers','Petal-lined aisle and guest seating','Celebrant-led symbolic ceremony','Symbolic certificate signing','Flower garlands for the couple','Mocktail toast and celebration'],
@@ -930,7 +957,6 @@ const PACKAGES = [
 const GALLERY = [
   ['wedding-group','Beach wedding party under a draped white arch'],
   ['couple-lift','Couple celebrating on the shore in front of the turquoise lagoon'],
-  ['couple-portrait','Bride in a flower crown with her groom'],
   ['family-heart','Family making a heart arch around the bride on the beach'],
   ['dinner-night','Candlelit beach dinner under an illuminated floral canopy'],
   ['beach-embrace','Couple embracing on the white sand'],
