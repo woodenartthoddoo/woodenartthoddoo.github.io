@@ -10,8 +10,9 @@ One-page website for Wooden Heart Events, an event styling team on Thoddoo, Alif
 
 - `index.html` — the whole site (HTML, CSS and JavaScript)
 - `media/` — Wooden Heart's own photos and videos (WebP photos, MP4 videos)
-  - `hero-wide.mp4` — horizontal hero film for computers, made from the vertical Instagram clips (top-down drone shots rotated, angled shots cropped to 16:9)
-  - `hero-tall.mp4` — vertical version of the same film, used on phones
+  - `hero-dinners.mp4`, `hero-weddings.mp4`, `hero-moments.mp4` — the three vertical video cards in the homepage hero, each a short loop of clips at full quality (with matching `.jpg` posters)
+  - `band-banquet.mp4` — night banquet drone film behind the closing "Your unforgettable moment" banner
+  - `og-image.jpg` — the preview image shown when the link is shared on WhatsApp, Facebook, etc.
   - `reel-*.mp4` — short vertical clips for the "Moments in motion" section (each clip used once)
   - `still-*.webp` — stills taken from the videos
 - `images/` — the client's logo files and browser icons

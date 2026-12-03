@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wooden Heart Events | Romantic Dinners, Proposals, Beach Weddings &amp; Events in Thoddoo, Maldives</title>
-<meta name="description" content="Wooden Heart Events is Thoddoo's leading event and experience company since 2021: romantic beach dinners, surprise proposals, symbolic beach weddings and vow renewals, honeymoon celebrations, drone photoshoots, group banquets and island events in the Maldives.">
+<meta name="description" content="Wooden Heart Events is Thoddoo's leading event management brand since 2021: romantic beach dinners, surprise proposals, symbolic beach weddings and vow renewals, honeymoon celebrations, drone photoshoots, group banquets and island events in the Maldives.">
 <meta name="theme-color" content="#0C1B24">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wooden Heart Events · Thoddoo, Maldives">
 <meta property="og:description" content="Romantic beach dinners, proposals, beach weddings and unforgettable celebrations on Thoddoo, since 2021.">
 <meta property="og:url" content="https://woodenartthoddoo.github.io/">
-<meta property="og:image" content="https://woodenartthoddoo.github.io/media/hero-wide-poster.jpg">
+<meta property="og:image" content="https://woodenartthoddoo.github.io/media/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://woodenartthoddoo.github.io/">
 <link rel="icon" type="image/png" href="images/favicon.png">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;500;600;700&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"EventPlanner","name":"Wooden Heart Events","foundingDate":"2021","description":"Thoddoo's leading event and experience company: romantic beach dinners, proposals, symbolic beach weddings and vow renewals, honeymoon celebrations, drone photoshoots, group banquets and island events.","url":"https://woodenartthoddoo.github.io/","logo":"https://woodenartthoddoo.github.io/images/logo.png","image":"https://woodenartthoddoo.github.io/media/hero-wide-poster.jpg","telephone":"+9607701470","sameAs":["https://www.instagram.com/woodenheart_events/"],"address":{"@type":"PostalAddress","addressLocality":"Thoddoo","addressRegion":"Alif Alif Atoll","addressCountry":"MV"},"geo":{"@type":"GeoCoordinates","latitude":4.436,"longitude":72.96},"areaServed":"Thoddoo, Maldives"}
+{"@context":"https://schema.org","@type":"EventPlanner","name":"Wooden Heart Events","foundingDate":"2021","description":"Thoddoo's leading event management brand: romantic beach dinners, proposals, symbolic beach weddings and vow renewals, honeymoon celebrations, drone photoshoots, group banquets and island events.","url":"https://woodenartthoddoo.github.io/","logo":"https://woodenartthoddoo.github.io/images/logo.png","image":"https://woodenartthoddoo.github.io/media/og-image.jpg","telephone":"+9607701470","sameAs":["https://www.instagram.com/woodenheart_events/"],"address":{"@type":"PostalAddress","addressLocality":"Thoddoo","addressRegion":"Alif Alif Atoll","addressCountry":"MV"},"geo":{"@type":"GeoCoordinates","latitude":4.436,"longitude":72.96},"areaServed":"Thoddoo, Maldives"}
 </script>
 <style>
 :root{
@@ -118,21 +118,40 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 /* Hero */
-.hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--night) center/cover no-repeat;overflow:hidden;padding:150px 0 0;isolation:isolate}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,27,36,.5) 0%,rgba(12,27,36,.1) 28%,rgba(12,27,36,.35) 58%,rgba(12,27,36,.94) 100%),linear-gradient(90deg,rgba(12,27,36,.55),transparent 65%)}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;color:#fff;overflow:hidden;padding:128px 0 0;isolation:isolate;background:radial-gradient(900px 520px at 78% 38%,rgba(201,164,106,.22),transparent 65%),radial-gradient(700px 500px at 10% 90%,rgba(63,167,163,.12),transparent 60%),linear-gradient(160deg,#0B1820 0%,#10283A 55%,#0B1820 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
 .hero .wrap{width:100%}
+.hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(36px,5vw,72px);align-items:center}
 .hero .kicker{color:var(--gold)}
 .hero .kicker b{color:#fff}
-.hero h1{color:#fff;font-size:clamp(44px,7vw,100px);font-weight:400;max-width:12ch;line-height:1.02}
+.hero h1{color:#fff;font-size:clamp(42px,5.6vw,86px);font-weight:400;line-height:1.03}
 .hero h1 em{color:var(--gold)}
-.hero .lead{max-width:56ch;margin-top:24px;font-size:clamp(16px,1.35vw,18.5px);color:rgba(255,255,255,.88)}
+.hero .lead{max-width:50ch;margin-top:24px;font-size:clamp(16px,1.25vw,18px);color:rgba(255,255,255,.82)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line-d)}
+.stage{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:center;padding-block:28px}
+.vcard{position:relative;margin:0;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--night-2);border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
+.vcard:nth-child(1){transform:translateY(30px)}
+.vcard:nth-child(2){transform:translateY(-30px)}
+.vcard:nth-child(3){transform:translateY(30px)}
+.vcard video{width:100%;height:100%;object-fit:cover}
+.vcard::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(8,18,24,.85));pointer-events:none}
+.vcard figcaption{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font:400 17px/1.2 var(--serif);color:#fff}
+.vcard figcaption small{display:block;font:700 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line-d)}
 .stats div{padding:24px 24px 30px 0;display:grid;gap:4px;align-content:start}
 .stats div + div{padding-left:24px;border-left:1px solid var(--line-d)}
-.stats b{font:400 clamp(22px,2.3vw,30px)/1.1 var(--serif);color:#fff}
-.stats span{font-size:14px;color:rgba(255,255,255,.72);line-height:1.5}
+.stats b{font:400 clamp(22px,2.2vw,30px)/1.1 var(--serif);color:#fff}
+.stats span{font-size:14px;color:rgba(255,255,255,.7);line-height:1.5}
+@media (max-width:980px){
+  .hero{padding-top:118px}
+  .hero-grid{grid-template-columns:1fr}
+  .stage{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding-inline:max(20px,env(safe-area-inset-left,0px));padding-block:0;scroll-padding-inline:20px}
+  .stage::-webkit-scrollbar{display:none}
+  .vcard{scroll-snap-align:start}
+  .vcard:nth-child(n){transform:none}
+}
+@media (min-width:600px) and (max-width:980px){.stage{grid-auto-columns:38%}}
+@media (max-width:560px){.hero .lead{margin-top:18px;font-size:15.5px}.ctas{margin-top:24px}.stage{margin-top:6px}}
 @media (max-width:860px){
   .stats{grid-template-columns:1fr 1fr}
   .stats div:nth-child(3){padding-left:0;border-left:0}
@@ -244,9 +263,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .reel-nav button:hover{background:rgba(255,255,255,.1)}
 
 /* Gallery */
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media (max-width:600px){.gal{grid-template-columns:repeat(2,1fr);gap:10px}}
-.gal button{display:block;width:100%;padding:0;border:0;cursor:zoom-in;position:relative;aspect-ratio:4/5;border-radius:var(--r-s);overflow:hidden;background:var(--shell)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;aspect-ratio:2/1.25}
+.gal button:first-child{grid-column:span 2;grid-row:span 2}
+@media (max-width:760px){.gal button{aspect-ratio:4/5}.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;aspect-ratio:auto;gap:10px}.gal button:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}}
+.gal button{display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;position:relative;border-radius:var(--r-s);overflow:hidden;background:var(--shell)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .gal button:hover img{transform:scale(1.05)}
 .gal-foot{display:flex;justify-content:center;margin-top:40px}
@@ -338,8 +358,8 @@ details p{padding:0 22px 22px;font-size:15px;color:var(--muted)}
 
 /* CTA band */
 .band{color:#fff;text-align:center;padding-block:clamp(110px,13vw,170px);background:var(--night);overflow:hidden;isolation:isolate}
-.band > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.band::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(12,27,36,.4),rgba(12,27,36,.86))}
+.band > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:blur(2px) saturate(1.1);transform:scale(1.04)}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(12,27,36,.74),rgba(12,27,36,.9))}
 .band .kicker{justify-content:center;color:var(--gold)}
 .band .kicker b{color:#fff}
 .band h2{color:#fff;font-size:clamp(36px,5.4vw,70px);max-width:16ch;margin:0 auto}
@@ -456,20 +476,26 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
 <main id="main">
 
 <!-- HERO -->
-<section class="hero" id="top" style="background-image:url(media/hero-wide-poster.jpg)">
-  <video id="heroVideo" muted loop playsinline preload="auto" poster="media/hero-wide-poster.jpg" aria-hidden="true">
-    <source src="media/hero-wide.mp4" type="video/mp4">
-  </video>
+<section class="hero" id="top">
   <div class="wrap">
-    <div class="kicker"><b>Since 2021</b><i></i><span>Thoddoo · Maldives</span></div>
-    <h1>Unforgettable moments, <em>crafted with heart.</em></h1>
-    <p class="lead">Thoddoo's leading event and experience company. Candlelit beach dinners, surprise proposals, barefoot beach weddings and celebrations, designed, styled and hosted by our team so you can simply live the moment.</p>
-    <div class="ctas">
-      <a class="btn btn-wa" data-wa="Hi Wooden Heart Events! I'd like to plan something special on Thoddoo." href="https://wa.me/9607701470"><svg><use href="#i-wa"/></svg>Plan your moment</a>
-      <a class="btn btn-glass" href="#packages">View packages</a>
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><b>Est. 2021</b><i></i><span>Thoddoo · Maldives</span></div>
+        <h1>Unforgettable moments, <em>crafted with heart.</em></h1>
+        <p class="lead">Wooden Heart Events is Thoddoo's leading event management brand. From candlelit beach dinners and surprise proposals to barefoot weddings and island celebrations, our team designs, styles and hosts every detail, so you can simply be present in the moment.</p>
+        <div class="ctas">
+          <a class="btn btn-wa" data-wa="Hi Wooden Heart Events! I'd like to plan something special on Thoddoo." href="https://wa.me/9607701470"><svg><use href="#i-wa"/></svg>Plan your moment</a>
+          <a class="btn btn-glass" href="#packages">Explore packages</a>
+        </div>
+      </div>
+      <div class="stage" aria-label="Wooden Heart Events in motion">
+        <figure class="vcard"><video autoplay muted loop playsinline preload="auto" poster="media/hero-dinners.jpg" aria-hidden="true"><source src="media/hero-dinners.mp4" type="video/mp4"></video><figcaption><small>Signature</small>Romantic dinners</figcaption></figure>
+        <figure class="vcard"><video autoplay muted loop playsinline preload="auto" poster="media/hero-weddings.jpg" aria-hidden="true"><source src="media/hero-weddings.mp4" type="video/mp4"></video><figcaption><small>Barefoot &amp; forever</small>Beach weddings</figcaption></figure>
+        <figure class="vcard"><video autoplay muted loop playsinline preload="auto" poster="media/hero-moments.jpg" aria-hidden="true"><source src="media/hero-moments.mp4" type="video/mp4"></video><figcaption><small>Captured from above</small>Moments to remember</figcaption></figure>
+      </div>
     </div>
     <div class="stats">
-      <div><b>Since 2021</b><span>Coordinating events across Thoddoo</span></div>
+      <div><b>Handcrafted</b><span>Signature wooden décor, made on Thoddoo</span></div>
       <div><b>Tailor-made</b><span>Every setup designed around you</span></div>
       <div><b>Island-wide</b><span>Beaches, sandbanks, guesthouses &amp; venues</span></div>
       <div><b>Guest-first</b><span>Your satisfaction is our signature</span></div>
@@ -486,14 +512,14 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
 <section id="about">
   <div class="wrap about-grid">
     <div class="collage rv">
-      <div class="a"><img src="media/couple-portrait.webp" alt="Couple celebrating their beach ceremony on Thoddoo" loading="lazy" width="1200" height="1292"></div>
-      <div class="b"><img src="media/still-setup-aerial.webp" alt="Aerial view of a private beach dinner setup" loading="lazy" width="720" height="1280"></div>
+      <div class="a"><img src="media/dinner-night.webp" alt="Candlelit beach dinner under an illuminated floral canopy" loading="lazy" width="1200" height="1467"></div>
+      <div class="b"><img src="media/aerial-shore-1.webp" alt="Drone photo of a couple on Thoddoo's shoreline" loading="lazy" width="1200" height="1600"></div>
       <div class="badge"><b>2021</b><span>Est. on Thoddoo</span></div>
     </div>
     <div class="about-copy rv">
       <div class="kicker"><b>01</b><i></i><span>About us</span></div>
-      <h2 class="title">Thoddoo's leading <em>event &amp; experience</em> company</h2>
-      <p class="big">Since 2021, Wooden Heart Events has designed and coordinated celebrations right across Thoddoo, from intimate dinners for two to beach banquets for the whole island.</p>
+      <h2 class="title">Thoddoo's leading <em>event management</em> brand</h2>
+      <p class="big">Since 2021, Wooden Heart Events has designed and coordinated celebrations right across Thoddoo, from intimate dinners for two to grand beach banquets for large groups.</p>
       <p>We are a dedicated local team of planners, stylists and hosts who know every beach, sunset spot and sandbank around the island. We handcraft our own wooden décor, work with trusted local partners, and take care of every detail from the first message to the final clear-up.</p>
       <p>Guest satisfaction is at the heart of everything we do. Every event is designed around you, delivered with warm Maldivian hospitality, and finished to a standard you'll want to share with everyone you love.</p>
       <div class="values">
@@ -560,7 +586,7 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
     <div class="head rv">
       <div><div class="kicker"><b>05</b><i></i><span>Gallery</span></div>
       <h2 class="title">Captured <em>on Thoddoo</em></h2></div>
-      <p class="lede">Every photo here is from a real Wooden Heart event or photoshoot. Tap any image to view it in full.</p>
+      <p class="lede">Every photograph is from a real Wooden Heart event or photoshoot. Tap any image to view it in full.</p>
     </div>
     <div class="gal" id="gal"></div>
     <div class="gal-foot rv"><a class="btn btn-dark" href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>More on Instagram</a></div>
@@ -682,7 +708,7 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
 
 <!-- CTA -->
 <section class="band">
-  <img src="media/still-palm-sunset.webp" alt="" loading="lazy" width="720" height="1280">
+  <video muted loop playsinline preload="none" poster="media/band-banquet.jpg" aria-hidden="true"><source src="media/band-banquet.mp4" type="video/mp4"></video>
   <div class="wrap">
     <div class="kicker"><b>Let's begin</b><i></i><span>Thoddoo awaits</span></div>
     <h2>Your unforgettable moment <em>starts with one message.</em></h2>
@@ -701,7 +727,7 @@ dialog.detail::backdrop{background:rgba(8,18,24,.7);backdrop-filter:blur(5px)}
     <div class="f-grid">
       <div class="f-brand">
         <img src="images/logo.webp" alt="Wooden Heart" width="120" height="142">
-        <p>Thoddoo's leading event and experience company since 2021. Romantic dinners, proposals, beach weddings and celebrations, crafted with heart.</p>
+        <p>Thoddoo's leading event management brand since 2021. Romantic dinners, proposals, beach weddings and celebrations, crafted with heart.</p>
         <div class="f-social">
           <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
           <a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
@@ -748,18 +774,6 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Hero: horizontal film on wide screens, vertical film on portrait phones */
-(() => {
-  const v = $('#heroVideo');
-  if (matchMedia('(max-aspect-ratio: 4/5)').matches) {
-    v.poster = 'media/hero-tall-poster.jpg';
-    v.closest('.hero').style.backgroundImage = 'url(media/hero-tall-poster.jpg)';
-    v.innerHTML = '<source src="media/hero-tall.mp4" type="video/mp4">';
-    v.load();
-  }
-  if (!reduceMotion) { v.autoplay = true; v.play().catch(() => {}); }
-})();
-
 /* Experiences: edit text and photos here */
 const EXPERIENCES = [
   { id:'dinner', pk:'dinner', tag:'Most loved', name:'Romantic Beach Dinner', img:'still-sunset-dinner',
@@ -788,7 +802,7 @@ const EXPERIENCES = [
     duration:'Room décor + an evening', guests:'2 guests', time:'Any day of your stay',
     inc:['Honeymoon room décor with petals and towel art','Candles and a handwritten welcome note','Fresh island fruit platter','Private beach dinner for two','Personal touches in your colours'],
     add:['Drone & beach photoshoot','Sandbank picnic','Cake','Sunset cruise (local partner)'],
-    notes:['Tell us your guesthouse and arrival time so we can coordinate with your host.','A lovely surprise gift from family and friends, too.'],
+    notes:['Tell us your guesthouse and arrival time so we can coordinate with your host.','Also a thoughtful surprise gift from family or friends back home.'],
     wa:"Hi! We're on our honeymoon on Thoddoo and would love a special celebration." },
   { id:'photo', pk:'photo', tag:'From above', name:'Drone & Beach Photoshoot', img:'aerial-shore-2',
     sum:'Breathtaking aerial and beach photos on Thoddoo\'s whitest sand and clearest water, the perfect keepsake.',
@@ -854,12 +868,11 @@ const PACKAGES = [
 
 /* Gallery: Wooden Heart photos only */
 const GALLERY = [
-  ['dinner-night','Candlelit dinner under a lit floral canopy'],
-  ['aerial-shore-1','Aerial photo of a couple on the shoreline'],
-  ['wedding-group','Beach wedding party under a white arch'],
+  ['wedding-group','Beach wedding party under a draped white arch'],
+  ['couple-portrait','Bride in a flower crown with her groom'],
   ['beach-walk-3','Couple walking hand in hand along the beach'],
   ['aerial-shore-3','Aerial view of a couple at the water\'s edge'],
-  ['beach-embrace','Couple embracing on the beach']
+  ['beach-embrace','Couple embracing on the white sand']
 ];
 
 // Experience cards
