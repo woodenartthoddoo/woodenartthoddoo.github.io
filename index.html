@@ -48,6 +48,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
+body,h1,h2,h3,h4,b{font-variant-numeric:lining-nums proportional-nums}
 html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--pearl);color:var(--text);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{display:block;max-width:100%}
@@ -427,6 +428,33 @@ footer ul a:hover{color:var(--gold)}
 @media (max-width:900px){.f-contact{grid-template-columns:1fr}.f-grid{grid-template-columns:1fr 1fr;gap:40px 24px}.f-brand{grid-column:1/-1}}
 @media (max-width:560px){.f-contact{margin-top:52px}.f-contact a,.f-contact div{padding:18px 18px;gap:14px}.f-ico{width:42px;height:42px}.f-contact b{font-size:16px}.f-grid{margin-top:48px}.f-facts{grid-column:1/-1}.f-brand .plate{width:92px;height:92px}.f-brand .plate img{width:58px}.f-bottom{flex-direction:column-reverse;align-items:flex-start;margin-top:44px}}
 
+/* Footer polish */
+.f-contact a,.f-contact div{position:relative;transition:background .3s,transform .3s var(--ease)}
+.f-contact span:not(.f-ico){flex:1;min-width:0}
+.f-contact b{font-family:var(--sans);font-weight:600;font-size:16.5px;letter-spacing:.01em;overflow-wrap:anywhere}
+.f-contact .go{flex:none;width:18px;height:18px;color:var(--gold);opacity:.55;transition:transform .3s var(--ease),opacity .3s}
+.f-contact a:hover .go{opacity:1;transform:translate(3px,-3px)}
+.f-social a{width:auto;height:40px;padding:0 16px 0 13px;border-radius:999px;gap:8px;display:inline-flex;font:600 12.5px/1 var(--sans);letter-spacing:.04em}
+.f-social svg{width:17px;height:17px}
+footer ul a{display:inline-flex;align-items:center;gap:0;position:relative;font-size:14.5px;line-height:1.4;padding:2px 0}
+footer ul a::before{content:"";width:0;height:1px;background:var(--gold);transition:width .3s var(--ease),margin .3s var(--ease);margin-right:0}
+footer ul a:hover::before{width:14px;margin-right:9px}
+footer ul a:hover{color:#fff}
+.f-facts ul{gap:16px}
+.f-facts li{grid-template-columns:34px 1fr;column-gap:12px;row-gap:2px;align-items:center}
+.f-facts li svg{grid-row:span 2;width:34px;height:34px;padding:8px;border-radius:50%;border:1px solid rgba(201,164,106,.4);color:var(--gold);background:rgba(201,164,106,.07)}
+.f-facts span{font-size:14px;line-height:1.4}
+.f-bottom .made{display:inline-flex;align-items:center;gap:8px}
+.f-bottom .made svg{width:14px;height:14px;color:var(--gold)}
+@media (max-width:900px){.f-grid{grid-template-columns:1fr 1fr}.f-facts{grid-column:1/-1}.f-facts ul{grid-template-columns:1fr 1fr;column-gap:18px}}
+@media (max-width:560px){
+  .f-contact b{font-size:15.5px}
+  .f-grid{gap:36px 18px}
+  footer ul a{font-size:14px}
+  .f-facts ul{grid-template-columns:1fr}
+  .f-bottom{gap:16px}
+}
+
 /* Detail dialog */
 dialog.detail{border:0;padding:0;width:min(940px,calc(100% - 24px));max-height:calc(100dvh - 32px);border-radius:24px;background:var(--white);color:var(--text);box-shadow:0 40px 90px -20px rgba(0,0,0,.5);overflow:hidden}
 dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
@@ -486,7 +514,6 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
   .steps h3{font-size:21px}.steps p{font-size:15px}
   .fab{width:52px;height:52px}.fab svg{width:26px;height:26px}
 }
-}
 
 /* Floating WhatsApp */
 .fab{position:fixed;z-index:50;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 28px rgba(31,168,85,.45);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
@@ -517,6 +544,7 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
   <symbol id="i-chat" viewBox="0 0 256 256"><g fill="currentColor"><path d="M166,112a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,112Zm-6,26H96a6,6,0,0,0,0,12h64a6,6,0,0,0,0-12Zm70-10A102,102,0,0,1,79.31,217.65L44.44,229.27a14,14,0,0,1-17.71-17.71l11.62-34.87A102,102,0,1,1,230,128Zm-12,0A90,90,0,1,0,50.08,173.06a6,6,0,0,1,.5,4.91L38.12,215.35a2,2,0,0,0,2.53,2.53L78,205.42a6.2,6.2,0,0,1,1.9-.31,6.09,6.09,0,0,1,3,.81A90,90,0,0,0,218,128Z"/></g></symbol>
   <symbol id="i-doc" viewBox="0 0 256 256"><g fill="currentColor"><path d="M212.24,83.76l-56-56A6,6,0,0,0,152,26H56A14,14,0,0,0,42,40V216a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V88A6,6,0,0,0,212.24,83.76ZM158,46.48,193.52,82H158ZM200,218H56a2,2,0,0,1-2-2V40a2,2,0,0,1,2-2h90V88a6,6,0,0,0,6,6h50V216A2,2,0,0,1,200,218Zm-34-82a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,136Zm0,32a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,168Z"/></g></symbol>
   <symbol id="i-sliders" viewBox="0 0 256 256"><g fill="currentColor"><path d="M40,86H74.6a30,30,0,0,0,58.8,0H216a6,6,0,0,0,0-12H133.4a30,30,0,0,0-58.8,0H40a6,6,0,0,0,0,12Zm64-24A18,18,0,1,1,86,80,18,18,0,0,1,104,62ZM216,170H197.4a30,30,0,0,0-58.8,0H40a6,6,0,0,0,0,12h98.6a30,30,0,0,0,58.8,0H216a6,6,0,0,0,0-12Zm-48,24a18,18,0,1,1,18-18A18,18,0,0,1,168,194Z"/></g></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-up" viewBox="0 0 256 256"><g fill="currentColor"><path d="M204.24,116.24a6,6,0,0,1-8.48,0L134,54.49V216a6,6,0,0,1-12,0V54.49L60.24,116.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0l72,72A6,6,0,0,1,204.24,116.24Z"/></g></symbol>
   <symbol id="i-ig" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,82a46,46,0,1,0,46,46A46.06,46.06,0,0,0,128,82Zm0,80a34,34,0,1,1,34-34A34,34,0,0,1,128,162ZM176,26H80A54.06,54.06,0,0,0,26,80v96a54.06,54.06,0,0,0,54,54h96a54.06,54.06,0,0,0,54-54V80A54.06,54.06,0,0,0,176,26Zm42,150a42,42,0,0,1-42,42H80a42,42,0,0,1-42-42V80A42,42,0,0,1,80,38h96a42,42,0,0,1,42,42ZM190,76a10,10,0,1,1-10-10A10,10,0,0,1,190,76Z"/></g></symbol>
   <symbol id="i-x" viewBox="0 0 256 256"><g fill="currentColor"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></g></symbol>
@@ -812,8 +840,8 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
 <footer>
   <div class="wrap">
     <div class="f-contact">
-      <a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470"><span class="f-ico"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>+960 770 1470</b></span></a>
-      <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener"><span class="f-ico"><svg><use href="#i-ig"/></svg></span><span><small>Instagram</small><b>@woodenheart_events</b></span></a>
+      <a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470"><span class="f-ico"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>+960 770 1470</b></span><svg class="go"><use href="#i-ne"/></svg></a>
+      <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener"><span class="f-ico"><svg><use href="#i-ig"/></svg></span><span><small>Instagram</small><b>@woodenheart_events</b></span><svg class="go"><use href="#i-ne"/></svg></a>
       <div><span class="f-ico"><svg><use href="#i-pin"/></svg></span><span><small>Based in</small><b>Thoddoo, Alif Alif Atoll</b></span></div>
     </div>
     <div class="f-grid">
@@ -821,20 +849,20 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
         <span class="plate"><img src="images/logo.webp" alt="Wooden Heart" width="120" height="142" loading="lazy"></span>
         <p>Thoddoo's leading event management brand since 2021. Romantic dinners, proposals, beach weddings and celebrations, crafted with heart.</p>
         <div class="f-social">
-          <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
-          <a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+          <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a>
+          <a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470"><svg><use href="#i-wa"/></svg>WhatsApp</a>
         </div>
       </div>
       <div><h4>Experiences</h4><ul id="footList"></ul></div>
       <div><h4>Explore</h4><ul><li><a href="#about">About us</a></li><li><a href="#packages">Packages</a></li><li><a href="#moments">Moments</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#island">Discover Thoddoo</a></li><li><a href="#how">How we work</a></li><li><a href="#enquire">Enquire</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div class="f-facts"><h4>Good to know</h4><ul>
-        <li><small>Location</small><span>Thoddoo, Alif Alif Atoll, Maldives</span></li>
-        <li><small>Getting here</small><span>Speedboat from Malé, ~1.5 hrs</span></li>
-        <li><small>Best season</small><span>December to April</span></li>
-        <li><small>Planning</small><span>Tailor-made quotes on WhatsApp</span></li>
+        <li><svg><use href="#i-pin"/></svg><small>Location</small><span>Thoddoo, Alif Alif Atoll, Maldives</span></li>
+        <li><svg><use href="#i-boat"/></svg><small>Getting here</small><span>Speedboat from Malé, ~1.5 hrs</span></li>
+        <li><svg><use href="#i-sun"/></svg><small>Best season</small><span>December to April</span></li>
+        <li><svg><use href="#i-chat"/></svg><small>Planning</small><span>Tailor-made quotes on WhatsApp</span></li>
       </ul></div>
     </div>
-    <div class="f-bottom"><span>© <span id="yr">2026</span> Wooden Heart Events · Thoddoo, Maldives. All rights reserved.</span><a class="totop" href="#top">Back to top <i><svg><use href="#i-up"/></svg></i></a></div>
+    <div class="f-bottom"><span>© <span id="yr">2026</span> Wooden Heart Events · Thoddoo, Maldives. All rights reserved.</span><span class="made"><svg><use href="#i-heart"/></svg>Crafted with heart on Thoddoo</span><a class="totop" href="#top">Back to top <i><svg><use href="#i-up"/></svg></i></a></div>
   </div>
 </footer>
 
