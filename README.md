@@ -9,18 +9,23 @@ One-page website for Wooden Heart Events, an event styling team on Thoddoo, Alif
 ## Files
 
 - `index.html` — the whole site (HTML, CSS and JavaScript)
-- `images/logo-original.jpg` — the client's original logo file
-- `images/logo.png` / `.webp` — full logo on a transparent background (footer, social preview)
-- `images/logo-heart.*` and `images/logo-wordmark.*` — heart and script name, used in the header
-- `images/favicon.png`, `images/apple-touch-icon.png` — browser and phone icons
+- `media/` — Wooden Heart's own photos and videos (WebP photos, MP4 videos)
+  - `hero-wide.mp4` — horizontal hero film for computers, made from the vertical Instagram clips (top-down drone shots rotated, angled shots cropped to 16:9)
+  - `hero-tall.mp4` — vertical version of the same film, used on phones
+  - `reel-*.mp4` — short vertical clips for the "Moments in motion" section (each clip used once)
+  - `still-*.webp` — stills taken from the videos
+- `images/` — the client's logo files and browser icons
 
-## Editing experiences
+## Editing content
 
-All experience cards, their "View details" pop-ups, the enquiry form options and the footer list come from the `EXPERIENCES` list in the `<script>` at the bottom of `index.html`. Change a name, summary, duration, inclusions, extras or notes there and every place updates.
+Near the bottom of `index.html`:
 
-## Still to do
+- `EXPERIENCES` — the 8 experience cards and their "Details" pop-ups
+- `PACKAGES` — the package tabs (Romantic Dinners, Proposals, Weddings & Vows, Photoshoots), 3 tiers each
+- `GALLERY` — the gallery photos
 
-- **Photos:** the service, about and gallery photos are free stock placeholders from Unsplash. Replace them with Wooden Heart's own photos: put the files in `images/` and change each `src="https://images.unsplash.com/..."` to `src="images/your-photo.jpg"`.
-- **Videos:** the background videos are free stock clips from Pexels and can stay, or be swapped for your own clips.
-- **Check details:** durations, guest numbers, menus and the partner trips (sandbank, cruises) are suggestions. Confirm them with the team and edit `EXPERIENCES`.
-- **Reviews:** add real guest reviews only, with their permission.
+## To confirm with the client
+
+- Package inclusions, durations and guest numbers are suggestions based on their Instagram work and other Maldives packages. Check them, especially the drone, photographer, Bodu Beru and sandbank options.
+- Prices are shown as "Price on request".
+- Add real guest reviews only, with permission.
