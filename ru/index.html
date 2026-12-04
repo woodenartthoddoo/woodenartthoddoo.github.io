@@ -583,6 +583,13 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--night);color:#fff;padding:10px 14px;z-index:100}
 .skip:focus{left:8px}
+
+/* Real social colours */
+.contact dt svg.sc-wa,.f-ico.sc-wa{background:#25D366;border-color:#25D366;color:#fff;box-shadow:0 8px 18px -8px rgba(37,211,102,.7)}
+.contact dt svg.sc-ig,.f-ico.sc-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);border-color:transparent;color:#fff;box-shadow:0 8px 18px -8px rgba(214,36,159,.7)}
+.f-social a.soc-wa svg{color:#25D366}.f-social a.soc-ig svg{color:#E1306C}
+.f-social a.soc-wa:hover{background:#25D366;border-color:#25D366;color:#fff}.f-social a.soc-wa:hover svg{color:#fff}
+.f-social a.soc-ig:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);border-color:transparent;color:#fff}.f-social a.soc-ig:hover svg{color:#fff}
 </style>
 </head>
 <body>
@@ -852,8 +859,8 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
         <div class="in">
           <h3>Свяжитесь с нами</h3>
           <dl>
-            <div><dt><svg><use href="#i-wa"/></svg>WhatsApp</dt><dd><a data-wa="Здравствуйте, Wooden Heart Events!" href="https://wa.me/9607701470">+960 770 1470</a></dd></div>
-            <div><dt><svg><use href="#i-ig"/></svg>Instagram</dt><dd><a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener">@woodenheart_events</a></dd></div>
+            <div><dt><svg class="sc-wa"><use href="#i-wa"/></svg>WhatsApp</dt><dd><a data-wa="Здравствуйте, Wooden Heart Events!" href="https://wa.me/9607701470">+960 770 1470</a></dd></div>
+            <div><dt><svg class="sc-ig"><use href="#i-ig"/></svg>Instagram</dt><dd><a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener">@woodenheart_events</a></dd></div>
             <div><dt><svg><use href="#i-pin"/></svg>Мы находимся</dt><dd>Тодду, атолл Алиф Алиф, Мальдивы</dd></div>
           </dl>
           <a class="btn btn-wa" data-wa="Здравствуйте, Wooden Heart Events! Хочу организовать что-то особенное на Тодду." href="https://wa.me/9607701470"><svg><use href="#i-wa"/></svg>Написать</a>
@@ -906,8 +913,8 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
 <footer>
   <div class="wrap">
     <div class="f-contact">
-      <a data-wa="Здравствуйте, Wooden Heart Events!" href="https://wa.me/9607701470"><span class="f-ico"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>+960 770 1470</b></span><svg class="go"><use href="#i-ne"/></svg></a>
-      <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener"><span class="f-ico"><svg><use href="#i-ig"/></svg></span><span><small>Instagram</small><b>@woodenheart_events</b></span><svg class="go"><use href="#i-ne"/></svg></a>
+      <a data-wa="Здравствуйте, Wooden Heart Events!" href="https://wa.me/9607701470"><span class="f-ico sc-wa"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>+960 770 1470</b></span><svg class="go"><use href="#i-ne"/></svg></a>
+      <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener"><span class="f-ico sc-ig"><svg><use href="#i-ig"/></svg></span><span><small>Instagram</small><b>@woodenheart_events</b></span><svg class="go"><use href="#i-ne"/></svg></a>
       <div><span class="f-ico"><svg><use href="#i-pin"/></svg></span><span><small>Мы находимся</small><b>Тодду, атолл Алиф Алиф</b></span></div>
     </div>
     <div class="f-grid">
@@ -915,8 +922,8 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
         <span class="plate"><img src="../images/logo.webp" alt="Wooden Heart" width="120" height="142" loading="lazy"></span>
         <p>Ведущая команда по организации мероприятий на Тодду с 2021 года. Романтические ужины, предложения, свадьбы на пляже и праздники, созданные с любовью.</p>
         <div class="f-social">
-          <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a>
-          <a data-wa="Здравствуйте, Wooden Heart Events!" href="https://wa.me/9607701470"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+          <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener" class="soc-ig"><svg><use href="#i-ig"/></svg>Instagram</a>
+          <a data-wa="Здравствуйте, Wooden Heart Events!" href="https://wa.me/9607701470" class="soc-wa"><svg><use href="#i-wa"/></svg>WhatsApp</a>
         </div>
       </div>
       <div><h4>Услуги</h4><ul id="footList"></ul></div>

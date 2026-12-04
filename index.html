@@ -583,6 +583,13 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--night);color:#fff;padding:10px 14px;z-index:100}
 .skip:focus{left:8px}
+
+/* Real social colours */
+.contact dt svg.sc-wa,.f-ico.sc-wa{background:#25D366;border-color:#25D366;color:#fff;box-shadow:0 8px 18px -8px rgba(37,211,102,.7)}
+.contact dt svg.sc-ig,.f-ico.sc-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);border-color:transparent;color:#fff;box-shadow:0 8px 18px -8px rgba(214,36,159,.7)}
+.f-social a.soc-wa svg{color:#25D366}.f-social a.soc-ig svg{color:#E1306C}
+.f-social a.soc-wa:hover{background:#25D366;border-color:#25D366;color:#fff}.f-social a.soc-wa:hover svg{color:#fff}
+.f-social a.soc-ig:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);border-color:transparent;color:#fff}.f-social a.soc-ig:hover svg{color:#fff}
 </style>
 </head>
 <body>
@@ -852,8 +859,8 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
         <div class="in">
           <h3>Speak with our team</h3>
           <dl>
-            <div><dt><svg><use href="#i-wa"/></svg>WhatsApp</dt><dd><a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470">+960 770 1470</a></dd></div>
-            <div><dt><svg><use href="#i-ig"/></svg>Instagram</dt><dd><a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener">@woodenheart_events</a></dd></div>
+            <div><dt><svg class="sc-wa"><use href="#i-wa"/></svg>WhatsApp</dt><dd><a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470">+960 770 1470</a></dd></div>
+            <div><dt><svg class="sc-ig"><use href="#i-ig"/></svg>Instagram</dt><dd><a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener">@woodenheart_events</a></dd></div>
             <div><dt><svg><use href="#i-pin"/></svg>Based in</dt><dd>Thoddoo, Alif Alif Atoll, Maldives</dd></div>
           </dl>
           <a class="btn btn-wa" data-wa="Hi Wooden Heart Events! I'd like to plan something special on Thoddoo." href="https://wa.me/9607701470"><svg><use href="#i-wa"/></svg>Chat now</a>
@@ -906,8 +913,8 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
 <footer>
   <div class="wrap">
     <div class="f-contact">
-      <a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470"><span class="f-ico"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>+960 770 1470</b></span><svg class="go"><use href="#i-ne"/></svg></a>
-      <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener"><span class="f-ico"><svg><use href="#i-ig"/></svg></span><span><small>Instagram</small><b>@woodenheart_events</b></span><svg class="go"><use href="#i-ne"/></svg></a>
+      <a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470"><span class="f-ico sc-wa"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>+960 770 1470</b></span><svg class="go"><use href="#i-ne"/></svg></a>
+      <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener"><span class="f-ico sc-ig"><svg><use href="#i-ig"/></svg></span><span><small>Instagram</small><b>@woodenheart_events</b></span><svg class="go"><use href="#i-ne"/></svg></a>
       <div><span class="f-ico"><svg><use href="#i-pin"/></svg></span><span><small>Based in</small><b>Thoddoo, Alif Alif Atoll</b></span></div>
     </div>
     <div class="f-grid">
@@ -915,8 +922,8 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
         <span class="plate"><img src="images/logo.webp" alt="Wooden Heart" width="120" height="142" loading="lazy"></span>
         <p>Thoddoo's leading event management team since 2021. Romantic dinners, proposals, beach weddings and celebrations, crafted with heart.</p>
         <div class="f-social">
-          <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a>
-          <a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+          <a href="https://www.instagram.com/woodenheart_events/" target="_blank" rel="noopener" class="soc-ig"><svg><use href="#i-ig"/></svg>Instagram</a>
+          <a data-wa="Hi Wooden Heart Events!" href="https://wa.me/9607701470" class="soc-wa"><svg><use href="#i-wa"/></svg>WhatsApp</a>
         </div>
       </div>
       <div><h4>Experiences</h4><ul id="footList"></ul></div>
