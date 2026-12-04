@@ -593,6 +593,14 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
 .f-social a.soc-ig:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);border-color:transparent;color:#fff}.f-social a.soc-ig:hover svg{color:#fff}
 .contact dt svg.sc-map,.f-ico.sc-map,.f-facts li svg.sc-map{background:#fff;border-color:#fff;box-shadow:0 8px 18px -8px rgba(234,67,53,.6)}
 .contact dt svg.sc-map{padding:9px}.f-facts li svg.sc-map{padding:7px}.f-ico.sc-map svg{width:24px;height:24px}
+@media (max-width:420px){
+  .bar{gap:8px;padding:0 6px 0 10px}
+  .lang-sw{margin-left:auto}.lang-sw a{min-width:30px;height:28px;padding:0 6px;font-size:11px}
+  .menu-btn{width:44px;height:44px;border-radius:12px}
+  .know{grid-template-columns:1fr}.know div{padding:18px 22px;grid-template-columns:1fr 1.25fr;align-items:center;gap:12px}
+  .know div + div{border-left:0;border-top:1px solid var(--line-d)}
+}
+@media (max-width:350px){.brand .word img{width:92px}.brand .heart{width:28px}}
 </style>
 </head>
 <body>
@@ -1210,8 +1218,15 @@ $('#rNext').addEventListener('click', () => row.scrollBy({left:step(), behavior:
 const header = $('#header'), fab = $('#fab'), nav = $('#nav'), menuBtn = $('#menuBtn');
 const onScroll = () => {
   header.classList.toggle('solid', scrollY > 20);
-  fab.classList.toggle('show', scrollY > innerHeight * 0.8);
+  // On phones the floating button steps aside while scrolling down, so it never covers
+  // buttons or text, and comes back on scroll up. Near the footer it hides (the footer has WhatsApp).
+  const dy = scrollY - lastY; lastY = scrollY;
+  if (dy > 6) fabUp = false; else if (dy < -6) fabUp = true;
+  const nearEnd = innerHeight + scrollY > document.documentElement.scrollHeight - 520;
+  fab.classList.toggle('show', scrollY > innerHeight * 0.8 && !nearEnd && (fabUp || !phone.matches));
 };
+let lastY = scrollY, fabUp = true;
+const phone = matchMedia('(max-width:700px)');
 const setMenu = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню'); };
 menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
