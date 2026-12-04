@@ -394,7 +394,15 @@ dialog.lb::backdrop{background:rgba(8,30,32,.95)}
 .pr-photo img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 14%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 14%,#000 45%)}
 .pr-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,32,34,.7) 0%,rgba(10,32,34,0) 40%)}
 .pr-photo figcaption{position:absolute;right:28px;bottom:26px;z-index:3;font:italic 400 18px/1.2 var(--serif);color:#fff}
-@media (max-width:860px){.promise{grid-template-columns:1fr}.pr-photo{order:-1;min-height:230px}.pr-photo img{-webkit-mask-image:none;mask-image:none}.pr-photo::before{background:linear-gradient(0deg,var(--night) 0%,rgba(14,42,44,0) 45%)}.pr-photo figcaption{display:none}}
+@media (max-width:860px){
+  .promise{grid-template-columns:1fr}
+  .pr-photo{order:-1;min-height:300px}
+  .pr-photo img{object-position:50% 58%;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 50%,rgba(0,0,0,.55) 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 50%,rgba(0,0,0,.55) 75%,transparent 100%)}
+  .pr-photo::before{background:linear-gradient(180deg,rgba(14,42,44,.28) 0%,rgba(14,42,44,.05) 30%,rgba(14,42,44,.18) 70%,rgba(14,42,44,0) 100%),linear-gradient(160deg,rgba(201,164,106,.18),rgba(201,164,106,0) 55%)}
+  .pr-photo figcaption{display:none}
+  .pr-copy{position:relative;z-index:1;margin-top:-70px;padding-top:0}
+  .promise::before{z-index:2}
+}
 @media (max-width:480px){.pr-points{grid-template-columns:1fr}.promise b{font-size:25px}}
 
 /* Enquiry */
@@ -602,6 +610,8 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
   .know div + div{border-left:0;border-top:1px solid var(--line-d)}
 }
 @media (max-width:350px){.brand .word img{width:92px}.brand .heart{width:28px}}
+.contact img.ct-photo{bottom:auto;height:auto;aspect-ratio:1200/1292;object-fit:cover;object-position:47% 0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.contact img.ct-blur{filter:blur(22px) saturate(1.15);transform:scale(1.2);object-position:50% 100%}
 </style>
 </head>
 <body>
@@ -868,7 +878,7 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
         <p class="note">Nothing is stored on this website. Your message goes straight to our WhatsApp.</p>
       </form>
       <aside class="contact rv">
-        <img src="media/couple-portrait.webp" alt="" loading="lazy" width="1200" height="1292">
+        <img class="ct-blur" src="media/couple-portrait.webp" alt="" loading="lazy" width="1200" height="1292" aria-hidden="true"><img class="ct-photo" src="media/couple-portrait.webp" alt="" loading="lazy" width="1200" height="1292">
         <div class="in">
           <h3>Speak with our team</h3>
           <dl>
