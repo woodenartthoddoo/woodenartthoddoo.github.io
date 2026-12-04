@@ -336,14 +336,13 @@ dialog.lb::backdrop{background:rgba(8,30,32,.95)}
 .isl{align-items:start}
 .isl-media{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:sticky;top:110px}
 .isl-media figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;box-shadow:var(--shadow-s)}
-.isl-media figure:nth-child(even){transform:translateY(34px)}
 .isl-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .isl-media figure:hover img{transform:scale(1.05)}
 .isl-media figure::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(14,42,44,.82));pointer-events:none}
 .isl-media figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff;font:400 19px/1.2 var(--serif)}
 .isl-media figcaption small{display:block;font:700 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 @media (max-width:980px){.isl-media{position:static}}
-@media (max-width:560px){.isl-media{gap:10px}.isl-media figure:nth-child(even){transform:translateY(22px)}.isl-media figcaption{left:12px;bottom:11px;font-size:16px}.isl-media{margin-bottom:22px}}
+@media (max-width:560px){.isl-media{gap:10px}.isl-media figcaption{left:12px;bottom:11px;font-size:16px}.isl-media{margin-bottom:22px}}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
 @media (max-width:560px){.acts{grid-template-columns:1fr}}
 .act{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;padding:15px;border-radius:var(--r-s);background:var(--white);border:1px solid var(--line)}
