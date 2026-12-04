@@ -288,11 +288,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .reel-nav button:hover{background:rgba(255,255,255,.1)}
 
 /* Gallery */
-.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.gal button{aspect-ratio:4/5}
-@media (max-width:760px){.gal{grid-template-columns:1fr 1fr;gap:10px}}
-.gal button{display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;position:relative;border-radius:var(--r-s);overflow:hidden;background:var(--shell)}
-.gal img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1s var(--ease)}
+.gal{columns:4;column-gap:18px}
+@media (max-width:1000px){.gal{columns:3}}
+@media (max-width:760px){.gal{columns:2;column-gap:10px}}
+.gal button{display:block;width:100%;padding:0;margin:0 0 18px;border:0;cursor:zoom-in;position:relative;border-radius:var(--r-s);overflow:hidden;background:var(--shell);break-inside:avoid}
+@media (max-width:760px){.gal button{margin-bottom:10px}}
+.gal button::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(14,42,44,.35));opacity:0;transition:opacity .5s}
+.gal button:hover::after{opacity:1}
+.gal img{display:block;width:100%;height:auto;transition:transform 1s var(--ease)}
 .gal button:hover img{transform:scale(1.05)}
 .gal-foot{display:flex;justify-content:center;margin-top:40px}
 dialog.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0}
@@ -314,9 +317,12 @@ dialog.lb::backdrop{background:rgba(8,30,32,.95)}
 .isl-media img{width:100%;height:100%;object-fit:cover}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
 @media (max-width:560px){.acts{grid-template-columns:1fr}}
-.act{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:center;padding:15px;border-radius:var(--r-s);background:var(--white);border:1px solid var(--line)}
+.act{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;padding:15px;border-radius:var(--r-s);background:var(--white);border:1px solid var(--line)}
 .act .ic{width:42px;height:42px;border-radius:12px;background:var(--night);color:var(--gold);display:grid;place-items:center}
 .act .ic svg{width:21px;height:21px}
+.act .ic.ph{width:58px;height:58px;border-radius:14px;overflow:hidden;background:var(--shell);box-shadow:0 0 0 1px rgba(201,164,106,.35),0 6px 14px -8px rgba(14,42,44,.5)}
+.act .ic.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.act:hover .ic.ph img{transform:scale(1.08)}
 .act b{display:block;color:var(--ink);font-size:15px;line-height:1.3}
 .act span{font-size:13.5px;color:var(--muted);line-height:1.45;display:block;margin-top:2px}
 .know{margin:14px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--r-s);overflow:hidden;background:var(--night);color:rgba(255,255,255,.8)}
@@ -555,13 +561,8 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
   <symbol id="i-pin" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,66a38,38,0,1,0,38,38A38,38,0,0,0,128,66Zm0,64a26,26,0,1,1,26-26A26,26,0,0,1,128,130Zm0-112a86.1,86.1,0,0,0-86,86c0,30.91,14.34,63.74,41.47,94.94a252.32,252.32,0,0,0,41.09,38,6,6,0,0,0,6.88,0,252.32,252.32,0,0,0,41.09-38c27.13-31.2,41.47-64,41.47-94.94A86.1,86.1,0,0,0,128,18Zm0,206.51C113,212.93,54,163.62,54,104a74,74,0,0,1,148,0C202,163.62,143,212.93,128,224.51Z"/></g></symbol>
   <symbol id="i-star" viewBox="0 0 256 256"><g fill="currentColor"><path d="M237.28,97.87A14.18,14.18,0,0,0,224.76,88l-60.25-4.87-23.22-56.2a14.37,14.37,0,0,0-26.58,0L91.49,83.11,31.24,88a14.18,14.18,0,0,0-12.52,9.89A14.43,14.43,0,0,0,23,113.32L69,152.93l-14,59.25a14.4,14.4,0,0,0,5.59,15,14.1,14.1,0,0,0,15.91.6L128,196.12l51.58,31.71a14.1,14.1,0,0,0,15.91-.6,14.4,14.4,0,0,0,5.59-15l-14-59.25L233,113.32A14.43,14.43,0,0,0,237.28,97.87Zm-12.14,6.37-48.69,42a6,6,0,0,0-1.92,5.92l14.88,62.79a2.35,2.35,0,0,1-.95,2.57,2.24,2.24,0,0,1-2.6.1L131.14,184a6,6,0,0,0-6.28,0L70.14,217.61a2.24,2.24,0,0,1-2.6-.1,2.35,2.35,0,0,1-1-2.57l14.88-62.79a6,6,0,0,0-1.92-5.92l-48.69-42a2.37,2.37,0,0,1-.73-2.65,2.28,2.28,0,0,1,2.07-1.65l63.92-5.16a6,6,0,0,0,5.06-3.69l24.63-59.6a2.35,2.35,0,0,1,4.38,0l24.63,59.6a6,6,0,0,0,5.06,3.69l63.92,5.16a2.28,2.28,0,0,1,2.07,1.65A2.37,2.37,0,0,1,225.14,104.24Z"/></g></symbol>
   <symbol id="i-sun" viewBox="0 0 256 256"><g fill="currentColor"><path d="M240,154H197.28a70.91,70.91,0,0,0,.72-10,70,70,0,0,0-140,0,70.91,70.91,0,0,0,.72,10H16a6,6,0,0,0,0,12H240a6,6,0,0,0,0-12ZM70,144a58,58,0,1,1,115.13,10H70.87A58.63,58.63,0,0,1,70,144Zm144,56a6,6,0,0,1-6,6H48a6,6,0,0,1,0-12H208A6,6,0,0,1,214,200ZM74.63,42.69a6,6,0,0,1,10.74-5.37l8,16a6,6,0,0,1-10.74,5.36Zm-56,50.63a6,6,0,0,1,8.05-2.69l16,8a6,6,0,0,1-5.36,10.74l-16-8A6,6,0,0,1,18.63,93.32Zm192,13.36a6,6,0,0,1,2.69-8.05l16-8a6,6,0,1,1,5.36,10.74l-16,8a6,6,0,0,1-8.05-2.69Zm-48-53.36,8-16a6,6,0,0,1,10.74,5.37l-8,16a6,6,0,1,1-10.74-5.36Z"/></g></symbol>
-  <symbol id="i-turtle" viewBox="0 0 256 256"><g fill="currentColor"><path d="M176,102a30,30,0,1,0-30-30A30,30,0,0,0,176,102Zm0-48a18,18,0,1,1-18,18A18,18,0,0,1,176,54Zm44.62,132.58a6,6,0,0,1-.79,8.45c-16.87,14-32,19-45.75,19-18.19,0-34.13-8.65-48.94-16.7-26-14.11-48.44-26.31-81.31,1A6,6,0,1,1,36.17,189c39.13-32.45,68.65-16.41,94.69-2.27s48.44,26.31,81.31-1A6,6,0,0,1,220.62,186.58ZM36.17,149a6,6,0,1,0,7.66,9.24c32.87-27.26,55.32-15.07,81.31-1C140,165.34,155.89,174,174.08,174c13.79,0,28.88-5,45.75-19a6,6,0,1,0-7.66-9.24c-7.48,6.2-14.43,10.36-21,12.92l-54.81-54.82A101.31,101.31,0,0,0,64.24,74H40a6,6,0,0,0,0,12H64.24a89.42,89.42,0,0,1,45.15,12.13l-32.1,32.1C64.77,131.26,51.18,136.57,36.17,149Zm91.71-36.64,49.54,49.55c-16.3,1.26-30.78-6.6-46.56-15.17-11.63-6.32-24-13-37.51-15.6L119.5,105A93.92,93.92,0,0,1,127.88,112.37Z"/></g></symbol>
   <symbol id="i-boat" viewBox="0 0 256 256"><g fill="currentColor"><path d="M220.43,112.48,206,107.68V56a14,14,0,0,0-14-14H134V24a6,6,0,0,0-12,0V42H64A14,14,0,0,0,50,56v51.68l-14.43,4.8A14,14,0,0,0,26,125.77V152c0,60,96.44,84.79,100.54,85.82a6,6,0,0,0,2.92,0,235.44,235.44,0,0,0,49.4-19.54C212.32,200.15,230,177.24,230,152V125.77A14,14,0,0,0,220.43,112.48ZM62,56a2,2,0,0,1,2-2H192a2,2,0,0,1,2,2v47.68L129.9,82.31a6,6,0,0,0-3.8,0L62,103.68Zm156,96c0,47.1-78.28,70.54-90,73.79C116.27,222.54,38,199.1,38,152V125.77a2,2,0,0,1,1.37-1.9L122,96.32V168a6,6,0,0,0,12,0V96.32l82.63,27.55a2,2,0,0,1,1.37,1.9Z"/></g></symbol>
-  <symbol id="i-dolphin" viewBox="0 0 256 256"><g fill="currentColor"><path d="M245.41,173.4A6,6,0,0,0,240,170H142V142h74a6,6,0,0,0,4.44-10L142,45.68V8a6,6,0,0,0-10.66-3.78l-104,128A6,6,0,0,0,32,142h98v28H16a6,6,0,0,0-4.69,9.75l29.6,37A14,14,0,0,0,51.84,222H204.16a14,14,0,0,0,10.93-5.25l29.6-37A6,6,0,0,0,245.41,173.4Zm-43-43.4H142V63.52ZM44.61,130,130,24.9V130Zm161.11,79.25a2,2,0,0,1-1.56.75H51.84a2,2,0,0,1-1.56-.75L28.48,182h199Z"/></g></symbol>
-  <symbol id="i-fish" viewBox="0 0 256 256"><g fill="currentColor"><path d="M166,76a10,10,0,1,1-10-10A10,10,0,0,1,166,76Zm49,66.67c-19.17,34.54-55.11,53.08-106.85,55.14L85.62,250.36A6,6,0,0,1,80.1,254h-.38a6,6,0,0,1-5.39-4.34L59.22,196.77,6.35,181.63a6,6,0,0,1-.71-11.29L58.2,147.85C60.28,96.13,78.81,60.2,113.33,41,159.56,15.34,219,30,222.09,31.78a6,6,0,0,1,2.12,2.11C226,36.94,240.67,96.38,215,142.65Zm-48,29.64A50.06,50.06,0,0,1,130,126,50.09,50.09,0,0,1,83.71,89c-8.46,16.93-13,38-13.63,63a6,6,0,0,1-3.64,5.38L25.88,174.74l39.85,11.41a6,6,0,0,1,4.12,4.12l11.38,39.85,17.39-40.56a6,6,0,0,1,5.37-3.64C129,185.33,150.05,180.76,167,172.29Zm51-94.53a171.1,171.1,0,0,0-3.86-35.92A170.78,170.78,0,0,0,178.25,38H178c-18.52,0-45,3.22-66.67,18.47A83.53,83.53,0,0,0,94.17,72.56a38,38,0,0,0,41.47,41.25,6,6,0,0,1,6.54,6.55,38,38,0,0,0,41.28,41.46,83.13,83.13,0,0,0,16.07-17.07C214.87,123,218.05,96.31,218,77.76Z"/></g></symbol>
   <symbol id="i-leaf" viewBox="0 0 256 256"><g fill="currentColor"><path d="M221.45,40.19a6,6,0,0,0-5.64-5.64C140.43,30.11,80.14,52.71,54.53,95c-17.44,28.79-16.76,62.8,1.79,96.2L35.76,211.76a6,6,0,1,0,8.48,8.48L64.8,199.68c17.27,9.59,34.7,14.41,51.49,14.41A85.38,85.38,0,0,0,161,201.47C203.29,175.86,225.88,115.57,221.45,40.19Zm-66.66,151c-24.08,14.58-52.64,14.37-81.13-.39l90.59-90.59a6,6,0,0,0-8.48-8.48L65.18,182.34c-14.76-28.49-15-57-.39-81.13,22.68-37.43,76.63-57.8,145-54.95C212.59,114.58,192.22,168.54,154.79,191.21Z"/></g></symbol>
-  <symbol id="i-bike" viewBox="0 0 256 256"><g fill="currentColor"><path d="M208,114a45.88,45.88,0,0,0-17.8,3.58L162.45,70H192a10,10,0,0,1,10,10,6,6,0,0,0,12,0,22,22,0,0,0-22-22H152a6,6,0,0,0-5.18,9l13.4,23H98.11L81.18,61A6,6,0,0,0,76,58H48a6,6,0,0,0,0,12H72.55l15,25.64L70,119.62a46.22,46.22,0,1,0,9.68,7.09L94.11,107,126.82,163a6,6,0,0,0,5.19,3,5.91,5.91,0,0,0,3-.82,6,6,0,0,0,2.16-8.2l-32.07-55h62.11l12.63,21.66A46,46,0,1,0,208,114ZM82,160a34,34,0,1,1-19.13-30.57l-19.72,27a6,6,0,0,0,9.7,7.08l19.7-27A33.88,33.88,0,0,1,82,160Zm126,34a34,34,0,0,1-22-59.86L202.82,163a6,6,0,0,0,5.19,3,5.91,5.91,0,0,0,3-.82,6,6,0,0,0,2.16-8.2l-16.86-28.91A34,34,0,1,1,208,194Z"/></g></symbol>
-  <symbol id="i-temple" viewBox="0 0 256 256"><g fill="currentColor"><path d="M24,102H50v68H32a6,6,0,0,0,0,12H224a6,6,0,0,0,0-12H206V102h26a6,6,0,0,0,3.14-11.11l-104-64a6,6,0,0,0-6.28,0l-104,64A6,6,0,0,0,24,102Zm38,0H98v68H62Zm84,0v68H110V102Zm48,68H158V102h36ZM128,39l82.8,51H45.2ZM246,208a6,6,0,0,1-6,6H16a6,6,0,0,1,0-12H240A6,6,0,0,1,246,208Z"/></g></symbol>
 </svg>
 
 <header class="site-header" id="header">
@@ -720,14 +721,14 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
       <h2 class="title">The garden island, <em>and all it offers</em></h2>
       <p class="lede">Thoddoo is a friendly local island in Alif Alif Atoll, around 1.5 hours by speedboat from Malé, famous for its fruit farms, clear lagoon and golden sunsets. Pair your celebration with one of the island's experiences and we'll help arrange it with trusted local partners.</p>
       <div class="acts">
-        <div class="act"><span class="ic"><svg><use href="#i-sun"/></svg></span><div><b>Bikini beach sunsets</b><span>White sand and golden hour on the west side.</span></div></div>
-        <div class="act"><span class="ic"><svg><use href="#i-turtle"/></svg></span><div><b>Snorkelling with turtles</b><span>A house reef known for turtles and reef fish.</span></div></div>
-        <div class="act"><span class="ic"><svg><use href="#i-boat"/></svg></span><div><b>Sandbank escapes</b><span>Private picnics and dinners on a sandbank.</span></div></div>
-        <div class="act"><span class="ic"><svg><use href="#i-dolphin"/></svg></span><div><b>Sunset dolphin cruise</b><span>Spot spinner dolphins as the sun goes down.</span></div></div>
-        <div class="act"><span class="ic"><svg><use href="#i-fish"/></svg></span><div><b>Sunset fishing</b><span>Traditional line fishing, your catch grilled after.</span></div></div>
-        <div class="act"><span class="ic"><svg><use href="#i-leaf"/></svg></span><div><b>Farm &amp; fruit tasting</b><span>The famous watermelon and papaya farms.</span></div></div>
-        <div class="act"><span class="ic"><svg><use href="#i-bike"/></svg></span><div><b>Island cycling</b><span>Palm-lined sandy roads and local life.</span></div></div>
-        <div class="act"><span class="ic"><svg><use href="#i-temple"/></svg></span><div><b>Ancient temple site</b><span>Remains of an old Buddhist temple.</span></div></div>
+        <div class="act"><span class="ic ph"><img src="media/act-sunset.webp" alt="Sunset over the sea on Thoddoo" width="240" height="240" loading="lazy"></span><div><b>Bikini beach sunsets</b><span>White sand and golden hour on the west side.</span></div></div>
+        <div class="act"><span class="ic ph"><img src="media/act-reef.webp" alt="Reef edge and lagoon off Thoddoo" width="240" height="240" loading="lazy"></span><div><b>Snorkelling with turtles</b><span>A house reef known for turtles and reef fish.</span></div></div>
+        <div class="act"><span class="ic ph"><img src="media/act-sandbank.webp" alt="White sand beach from above" width="240" height="240" loading="lazy"></span><div><b>Sandbank escapes</b><span>Private picnics and dinners on a sandbank.</span></div></div>
+        <div class="act"><span class="ic ph"><img src="media/act-cruise.webp" alt="Boats on the turquoise lagoon" width="240" height="240" loading="lazy"></span><div><b>Sunset dolphin cruise</b><span>Spot spinner dolphins as the sun goes down.</span></div></div>
+        <div class="act"><span class="ic ph"><img src="media/act-fishing.webp" alt="Golden hour by the sea" width="240" height="240" loading="lazy"></span><div><b>Sunset fishing</b><span>Traditional line fishing, your catch grilled after.</span></div></div>
+        <div class="act"><span class="ic ph"><img src="media/act-farm.webp" alt="Thoddoo farm fields beside palm road" width="240" height="240" loading="lazy"></span><div><b>Farm &amp; fruit tasting</b><span>The famous watermelon and papaya farms.</span></div></div>
+        <div class="act"><span class="ic ph"><img src="media/act-cycling.webp" alt="Cyclists on a palm-lined road from above" width="240" height="240" loading="lazy"></span><div><b>Island cycling</b><span>Palm-lined sandy roads and local life.</span></div></div>
+        <div class="act"><span class="ic ph"><img src="media/act-walk.webp" alt="Couple walking on a white-sand beach" width="240" height="240" loading="lazy"></span><div><b>Lagoon &amp; beach walks</b><span>Long, quiet stretches of soft white sand.</span></div></div>
       </div>
       <dl class="know">
         <div><dt><svg><use href="#i-sun"/></svg>Sunset</dt><dd>Around 6 pm all year</dd></div>
@@ -993,10 +994,26 @@ const PACKAGES = [
 
 /* Gallery: Wooden Heart photos only */
 const GALLERY = [
-  ['celebrant-ceremony','Celebrant-led beach ceremony under a white floral arch'],
-  ['palm-couple','Couple posing under the leaning palms of Thoddoo'],
-  ['couple-lift','Couple celebrating on the shore in front of the turquoise lagoon'],
-  ['dinner-night','Candlelit beach dinner under an illuminated floral canopy']
+  ['celebrant-ceremony','Celebrant-led beach ceremony under a white floral arch',1200,1600],
+  ['palm-couple','Couple posing under the leaning palms of Thoddoo',1200,1600],
+  ['couple-lift','Couple celebrating on the shore in front of the turquoise lagoon',1200,1600],
+  ['dinner-night','Candlelit beach dinner under an illuminated floral canopy',1200,1467],
+  ['sunset-kiss','Couple embracing at sunset in front of a rose heart',1200,1600],
+  ['proposal-yes','Proposal on one knee beneath a heart of white flowers',1200,1600],
+  ['beach-embrace','Couple embracing on a white-sand beach beside the lagoon',1080,1440],
+  ['vow-ceremony','Bride and groom exchanging vows under a draped arch',1200,1600],
+  ['heart-hands','Bride and groom making a heart with their hands by the sea',1200,1600],
+  ['aerial-couple','Drone view of a couple on the white sand',1080,1440],
+  ['couple-portrait','Bride in a flower crown with her partner',1200,1292],
+  ['palm-arch-dinner','Private dinner beneath a palm-frond arch',1200,1500],
+  ['beach-walk','Couple walking along the curve of the beach',1080,1440],
+  ['family-heart','Family making heart shapes on the shore',1200,1600],
+  ['wedding-group','Wedding party gathered on the beach',1200,1208],
+  ['shore-stroll','Couple strolling hand in hand on the shoreline',1080,1440],
+  ['light-tunnel','Tunnel of fairy lights for an island evening event',1200,900],
+  ['aerial-footprints','Drone view of a couple and their footprints on the sand',1080,1440],
+  ['lagoon-walk','Couple walking beside the turquoise lagoon',1080,1440],
+  ['island-cycling','Guests cycling the palm roads of Thoddoo',1200,1600]
 ];
 
 // Experience cards
@@ -1042,7 +1059,7 @@ tabs.forEach((b, i) => {
 });
 
 // Gallery + lightbox
-$('#gal').innerHTML = GALLERY.map(([f, alt], i) => `<button type="button" class="rv" data-i="${i}" aria-label="Open photo: ${esc(alt)}"><img src="media/${f}.webp" alt="${esc(alt)}" loading="lazy"></button>`).join('');
+$('#gal').innerHTML = GALLERY.map(([f, alt, w, h], i) => `<button type="button" class="rv" data-i="${i}" aria-label="Open photo: ${esc(alt)}"><img src="media/${f}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy"></button>`).join('');
 const lb = $('#lb'); let lbi = 0;
 const showLb = i => { lbi = (i + GALLERY.length) % GALLERY.length; $('#lbImg').src = `media/${GALLERY[lbi][0]}.webp`; $('#lbImg').alt = GALLERY[lbi][1]; };
 $('#gal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; showLb(+b.dataset.i); lb.showModal(); });
