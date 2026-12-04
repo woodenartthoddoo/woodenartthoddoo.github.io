@@ -440,8 +440,9 @@ details p{padding:0 22px 22px;font-size:15px;color:var(--muted)}
 
 /* CTA band */
 .band{color:#fff;text-align:center;padding-block:clamp(110px,13vw,170px);background:var(--night);overflow:hidden;isolation:isolate}
-.band > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:blur(2px) saturate(1.1);transform:scale(1.04)}
-.band::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(14,42,44,.74),rgba(14,42,44,.9))}
+.band > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 55% 65% at center,rgba(8,26,28,.66),rgba(8,26,28,.18) 100%),linear-gradient(180deg,rgba(14,42,44,.3),rgba(14,42,44,0) 28%,rgba(14,42,44,0) 72%,rgba(14,42,44,.4))}
+.band h2,.band p,.band .kicker{text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .band .kicker{justify-content:center;color:var(--gold)}
 .band .kicker b{color:#fff}
 .band h2{color:#fff;font-size:clamp(36px,5.4vw,70px);max-width:16ch;margin:0 auto}
@@ -888,7 +889,7 @@ dialog.detail::backdrop{background:rgba(8,30,32,.7);backdrop-filter:blur(5px)}
 
 <!-- CTA -->
 <section class="band">
-  <video muted loop playsinline preload="none" poster="../media/band-banquet.jpg" aria-hidden="true"><source src="../media/band-banquet.mp4" type="video/mp4"></video>
+  <video muted loop playsinline preload="none" poster="../media/band-lagoon.jpg" aria-hidden="true"><source src="../media/band-lagoon.mp4" type="video/mp4"></video>
   <div class="wrap">
     <div class="kicker"><b>Давайте начнём</b><i></i><span>Тодду ждёт</span></div>
     <h2>Ваш незабываемый момент <em>начинается с одного сообщения.</em></h2>
