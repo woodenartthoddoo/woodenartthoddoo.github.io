@@ -301,14 +301,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .reel-nav button:hover{background:rgba(255,255,255,.1)}
 
 /* Gallery */
-.gal{columns:4;column-gap:18px}
-@media (max-width:1000px){.gal{columns:3}}
-@media (max-width:760px){.gal{columns:2;column-gap:10px}}
-.gal button{display:block;width:100%;padding:0;margin:0 0 18px;border:0;cursor:zoom-in;position:relative;border-radius:var(--r-s);overflow:hidden;background:var(--shell);break-inside:avoid}
-@media (max-width:760px){.gal button{margin-bottom:10px}}
+.gal{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:18px;align-items:stretch}
+.gal .gcol{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media (max-width:760px){.gal,.gal .gcol{gap:10px}}
+.gal button{display:block;width:100%;padding:0;margin:0;border:0;cursor:zoom-in;position:relative;border-radius:var(--r-s);overflow:hidden;background:var(--shell);flex:1 1 0;min-height:0}
 .gal button::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(14,42,44,.35));opacity:0;transition:opacity .5s}
 .gal button:hover::after{opacity:1}
-.gal img{display:block;width:100%;height:auto;transition:transform 1s var(--ease)}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .gal button:hover img{transform:scale(1.05)}
 .gal-foot{display:flex;justify-content:center;margin-top:40px}
 dialog.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0}
@@ -1070,7 +1069,24 @@ tabs.forEach((b, i) => {
 });
 
 // Gallery + lightbox
-$('#gal').innerHTML = GALLERY.map(([f, alt, w, h], i) => `<button type="button" class="rv" data-i="${i}" aria-label="Open photo: ${esc(alt)}"><img src="media/${f}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy"></button>`).join('');
+// Balanced columns: equal-height columns so the bottom edge lines up
+const galTile = ([f, alt, w, h], i) => `<button type="button" class="rv in" data-i="${i}" style="flex-grow:${(h / w).toFixed(3)}" aria-label="Open photo: ${esc(alt)}"><img src="media/${f}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy"></button>`;
+let galCols = 0, galSums = [];
+const sizeGal = () => {
+  const g = $('#gal'), gap = innerWidth <= 760 ? 10 : 18, w = (g.clientWidth - gap * (galCols - 1)) / galCols;
+  const hs = galSums.map(c => w * c.h + gap * (c.items.length - 1));
+  g.style.height = Math.round(hs.reduce((a, b) => a + b, 0) / hs.length) + 'px';
+};
+const layoutGal = () => {
+  const n = innerWidth <= 760 ? 2 : innerWidth <= 1000 ? 3 : 4;
+  if (n === galCols) return sizeGal(); galCols = n;
+  const cols = Array.from({length:n}, () => ({h:0, items:[]}));
+  GALLERY.forEach((g, i) => { const c = cols.reduce((a, b) => b.h < a.h - 0.01 ? b : a); c.items.push(galTile(g, i)); c.h += g[3] / g[2]; });
+  $('#gal').style.setProperty('--cols', n);
+  $('#gal').innerHTML = cols.map(c => `<div class="gcol">${c.items.join('')}</div>`).join('');
+  galSums = cols; sizeGal();
+};
+layoutGal(); addEventListener('resize', layoutGal);
 const lb = $('#lb'); let lbi = 0;
 const showLb = i => { lbi = (i + GALLERY.length) % GALLERY.length; $('#lbImg').src = `media/${GALLERY[lbi][0]}.webp`; $('#lbImg').alt = GALLERY[lbi][1]; };
 $('#gal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; showLb(+b.dataset.i); lb.showModal(); });
