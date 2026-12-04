@@ -16,7 +16,7 @@ One-page website for Wooden Heart Events, an event styling team on Thoddoo, Alif
   - `palm-arch-dinner` (Romantic dinner card), `heart-hands` (Honeymoon card), `celebrant-ceremony`, `palm-couple` (Gallery) — photographer-quality photos; blurry video stills were removed from all cards
   - Gallery: 20 photos in a masonry layout (whole photos, no cropping), including `beach-embrace`, `beach-walk`, `shore-stroll`, `lagoon-walk`, `aerial-couple`, `aerial-footprints`
   - `card-banquet` (top-down long-table banquet, from the brand's banquet video) and `card-light-tunnel` (upright crop of the light-tunnel photo) — Experience card photos that fill the frame
-  - `isl-vaau-magu`, `isl-farms`, `contact-lagoon` — frames from the brand's own Thoddoo drone video (Discover Thoddoo tiles, contact card)
+  - `isl-farms`, `contact-lagoon` — frames from the brand's own Thoddoo drone video (Discover Thoddoo tiles, contact card)
   - `act-*.webp` — small photo thumbnails for the Discover Thoddoo activity list, cropped from the brand's own island footage
   - `og-image.jpg` — the preview image shown when the link is shared on WhatsApp, Facebook, etc.
   - `reel-*.mp4` — short vertical clips for the "Moments in motion" section (each clip used once)

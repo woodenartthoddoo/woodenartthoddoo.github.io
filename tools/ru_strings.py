@@ -410,7 +410,7 @@ STRINGS = [
 
     # Discover Thoddoo
     ('Drone view of Thoddoo beach, palms and turquoise lagoon', 'Пляж Тодду, пальмы и бирюзовая лагуна, вид с дрона'),
-    ("Drone view of Vaau Magu, Thoddoo's palm-lined coconut road", 'Ваау Магу — кокосовая аллея Тодду, вид с дрона'),
+    ("Vaau Magu, Thoddoo's sandy road lined with leaning palms", 'Ваау Магу — песчаная дорога Тодду среди наклонённых пальм'),
     ("Thoddoo's green farm fields beside a palm road", 'Зелёные фермерские поля Тодду у пальмовой дороги'),
     ("Couple cycling past Thoddoo's farms and palms", 'Пара на велосипедах среди ферм и пальм Тодду'),
     ('Attraction', 'Достопримечательность'),
