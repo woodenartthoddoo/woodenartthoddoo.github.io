@@ -102,7 +102,7 @@ s = s[:m.start(1)] + json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 # 6. Report English text that is still on the page
 body = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', s, flags=re.S)
 body = re.sub(r'<svg.*?</svg>', ' ', body, flags=re.S)
-keep = {'WhatsApp +960 770 1470', 'Wooden Heart Events', 'Wooden Heart', 'WhatsApp', 'Instagram', '@woodenheart_events', 'EN', 'RU', 'FAQ'}
+keep = {'WhatsApp +960 770 1470', 'Wooden Heart Events', 'Wooden Heart', 'WhatsApp', 'Instagram', '@woodenheart_events', 'EN', 'RU', 'FAQ', 'Vista Design'}
 left = []
 for t in re.findall(r'>([^<>]+)<', body):
     t = t.strip()

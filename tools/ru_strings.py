@@ -552,6 +552,8 @@ STRINGS = [
     ('Wooden Heart Events · Thoddoo, Maldives. All rights reserved.', 'Wooden Heart Events · Тодду, Мальдивы. Все права защищены.'),
     ('Crafted with heart on Thoddoo', 'Создано с любовью на Тодду'),
     ('Back to top', 'Наверх'),
+    ('Designed by', 'Дизайн:'),
+    ('Email Vista Design', 'Написать Vista Design'),
 ]
 
 # Exact code fragments (template literals in the page script). Left must occur in index.html.
